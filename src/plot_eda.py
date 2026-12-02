@@ -30,7 +30,11 @@ def plot_games_by_turn(df):
 
     fig, ax = plt.subplots(figsize=(10, 5))
     ax.bar(counts.index, counts.values, color="steelblue")
-    ax.set(title="Games Reaching Each Turn", xlabel="Turn", ylabel="Number of games")
+    ax.set(
+    title="Games Reaching Each Turn (Training Data)",
+    xlabel="Turn",
+    ylabel="Number of games"
+    )
     ax.set_xticks(range(1, 16))
     ax.set_ylim(0, max(counts.max() * 1.12, 1))
 
@@ -66,7 +70,7 @@ def plot_prize_advantage(df, turn=8):
               for x in stats.index]
     ax.bar(stats.index, stats["win_rate"] * 100, color=colors)
     ax.set(
-        title=f"Player 1 Win Rate by Prize Advantage (Turn {turn})",
+        title=f"Player 1 Win Rate by Prize Advantage (Turn {turn}, Training Data)",
         xlabel="P1 Prize advantage (positive = P1 ahead)",
         ylabel="Player 1 eventual win rate (%)",
     )
@@ -128,7 +132,7 @@ def plot_advantage_win_rate(df, p1_col, p2_col, label, filename, turn=8):
         ax.set_xlabel(f"Player 1 {label} advantage (P1 - P2)")
 
     ax.set_ylabel("Player 1 eventual win rate (%)")
-    ax.set_title(f"Win Rate by {label} Advantage (Turn {turn})")
+    ax.set_title(f"Win Rate by {label} Advantage (Turn {turn}, Training Data)")
     ax.set_ylim(0, 105)
     ax.grid(alpha=0.3)
 
@@ -139,6 +143,18 @@ def plot_advantage_win_rate(df, p1_col, p2_col, label, filename, turn=8):
 
 def main():
     df = pd.read_csv(DATA_FILE)
+
+    # Load the existing game-level splits
+    splits = pd.read_csv(
+        ROOT / "data" / "processed" / "game_splits.csv"
+    )
+
+    # Use training games only for exploratory analysis
+    df = df.merge(splits, on="game_id", validate="many_to_one")
+    df = df[df["split"] == "train"].copy()
+
+    print(f"EDA uses {df['game_id'].nunique()} training games")
+
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
     plot_games_by_turn(df)
