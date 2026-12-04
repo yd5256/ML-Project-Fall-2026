@@ -17,8 +17,8 @@ import re
 from pathlib import Path
 
 
-INPUT_DIR = Path("data/raw/sample_work/replays")
-OUTPUT_PATH = Path("data/processed/game_states_sample.csv")
+INPUT_DIR = Path("data/raw/expanded_work/replays")
+OUTPUT_PATH = Path("data/processed/game_states_expanded.csv")
 CARD_METADATA_PATH = Path("data/processed/card_features_clean.csv")
 
 

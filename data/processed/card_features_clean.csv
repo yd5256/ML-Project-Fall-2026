@@ -1,0 +1,1057 @@
+card_id,card_name,printed_hp,retreat_cost,has_ability,max_fixed_attack_damage,attack_count,unquantified_attack_count
+21,Scrafty,120,1,0,100,2,1
+22,Hippopotas,90,3,0,10,1,0
+23,Hippowdon,160,4,0,150,2,0
+24,Team Rocket's Kangaskhan ex,230,2,0,120,2,1
+25,Pinsir,110,2,0,100,2,1
+26,Leafeon,120,1,0,70,2,1
+27,Iron Leaves,120,1,0,100,2,1
+28,Poltchageist,30,1,1,10,1,0
+29,Sinistcha ex,240,1,0,120,2,1
+30,Magcargo ex,270,3,0,140,2,0
+31,Chi-Yu,110,1,0,60,2,1
+32,Glaceon,120,1,0,70,2,0
+33,Froakie,60,1,0,10,2,1
+34,Frogadier,90,1,0,20,1,0
+35,Walking Wake,130,1,0,20,2,1
+36,Morpeko,70,1,1,,1,1
+37,Iron Thorns ex,230,4,1,140,1,0
+38,Girafarig,100,1,0,30,1,0
+39,Enamorus,120,1,0,80,2,0
+40,Greninja ex,310,1,0,170,2,0
+41,Ting-Lu,140,3,0,110,2,0
+42,Applin,40,1,0,30,2,1
+43,Eevee,50,1,0,20,2,1
+44,Bloodmoon Ursaluna ex,260,3,1,240,1,0
+45,Shaymin,70,0,0,60,2,0
+46,Gouging Fire ex,230,2,0,260,2,0
+47,Totodile,70,1,0,10,1,0
+48,Croconaw,90,2,0,30,1,0
+49,Feraligatr,180,3,1,160,1,0
+50,Wiglett,60,1,0,40,2,1
+51,Palafin,150,2,0,130,2,1
+52,Wugtrio ex,250,1,0,120,2,1
+53,Marill,70,2,0,40,2,1
+54,Bronzor,80,3,0,10,1,0
+55,Bronzong,110,3,0,100,2,0
+56,Flutter Mane,90,1,1,90,1,0
+57,Relicanth,100,1,1,30,1,0
+58,Great Tusk,140,3,0,160,2,1
+59,Gastly,60,1,0,30,2,1
+60,Haunter,90,1,0,30,1,0
+61,Roaring Moon,140,2,0,120,2,0
+62,Koraidon,140,2,0,130,2,1
+63,Raging Bolt ex,240,3,0,,2,2
+64,Hoothoot,70,1,0,20,1,0
+65,Dunsparce,60,0,0,30,2,0
+66,Dudunsparce,140,3,1,90,1,0
+67,Pineco,70,2,0,50,1,0
+68,Seedot,60,1,0,20,2,1
+69,Nuzleaf,90,1,0,20,2,1
+70,Shiftry,150,2,0,140,2,1
+71,Deerling,70,1,0,40,2,0
+72,Sawsbuck,130,2,1,110,1,0
+73,Rellor,50,1,0,30,1,0
+74,Rabsca,70,1,1,10,1,0
+75,Iron Leaves ex,220,1,1,180,1,0
+76,Slugma,80,2,0,10,1,0
+77,Litten,70,2,0,10,1,0
+78,Torracat,100,2,0,80,2,0
+79,Incineroar ex,320,2,1,240,1,0
+80,Iron Crown ex,220,2,1,50,1,0
+81,Drilbur,70,1,1,20,1,0
+82,Excadrill,130,2,0,180,2,0
+83,Farigiraf ex,260,2,1,160,1,0
+84,Scizor ex,270,2,0,70,2,1
+85,Beldum,70,1,0,50,2,0
+86,Metang,100,2,1,60,1,0
+87,Miraidon,110,2,0,160,2,0
+88,Volbeat,70,1,0,20,2,1
+89,Grookey,70,1,0,30,2,0
+90,Thwackey,100,2,1,50,1,0
+91,Rillaboom,180,4,0,180,2,0
+92,Applin,40,1,0,10,1,0
+93,Dipplin,80,2,1,,1,1
+94,Sinistcha,70,1,0,,2,2
+95,Teal Mask Ogerpon,110,1,0,20,2,1
+96,Teal Mask Ogerpon ex,210,1,1,30,1,0
+97,Litwick,60,1,0,20,2,1
+98,Chandelure,130,2,1,,1,1
+99,Hearthflame Mask Ogerpon ex,210,1,0,140,2,1
+100,Goldeen,50,1,1,10,1,0
+101,Jynx,90,1,0,30,2,1
+102,Milotic,120,1,1,100,1,0
+103,Snorunt,60,1,0,20,1,0
+104,Froslass,90,1,1,60,1,0
+105,Finizen,70,1,0,30,1,0
+106,Palafin,100,1,1,30,1,0
+107,Palafin ex,340,2,1,250,1,0
+108,Wellspring Mask Ogerpon ex,210,1,0,100,2,0
+109,Abra,40,1,1,10,1,0
+110,Slurpuff,120,2,0,,1,1
+111,Sandygast,90,3,0,30,2,0
+112,Munkidori,110,1,1,60,1,0
+113,Timburr,80,2,0,40,1,0
+114,Gurdurr,100,2,0,50,2,0
+115,Conkeldurr,180,3,0,250,2,0
+116,Okidogi,130,2,1,70,1,0
+117,Cornerstone Mask Ogerpon ex,210,1,1,140,1,0
+118,Heatran,140,4,1,,1,1
+119,Dreepy,70,1,0,40,2,0
+120,Drakloak,90,1,1,70,1,0
+121,Dragapult ex,320,1,0,200,2,0
+122,Tatsugiri,70,1,1,50,1,0
+123,Farfetch'd,70,1,1,30,1,0
+124,Chansey,120,2,0,80,2,1
+125,Blissey ex,300,4,1,180,1,0
+126,Galvantula,100,1,1,50,1,0
+127,Rowlet,70,1,0,10,2,1
+128,Dartrix,90,1,0,30,2,1
+129,Decidueye,150,2,0,170,2,1
+130,Revavroom ex,280,1,0,250,2,0
+131,Duskull,60,1,0,30,2,1
+132,Dusclops,90,2,1,50,1,0
+133,Dusknoir,160,3,1,150,1,0
+134,Sylveon,120,1,0,90,2,1
+135,Bloodmoon Ursaluna,150,4,1,100,1,0
+136,Zorua,70,1,0,10,2,1
+137,Zoroark,120,1,0,110,2,1
+138,Okidogi ex,250,3,0,130,2,1
+139,Munkidori ex,210,1,1,190,1,0
+140,Fezandipiti ex,210,1,1,100,1,0
+141,Pecharunt ex,190,1,1,,1,1
+142,Genesect,110,1,1,100,1,0
+143,Varoom,70,1,0,20,2,1
+144,Kyurem,130,2,1,110,1,0
+145,Eevee,70,1,0,20,2,1
+146,Lileep,100,2,0,50,1,0
+147,Cradily,150,3,1,,1,1
+148,Mow Rotom,90,1,0,30,1,0
+149,Applin,40,1,0,20,1,0
+150,Hydrapple ex,330,3,1,30,1,0
+151,Scorbunny,70,1,0,10,1,0
+152,Raboot,90,1,0,60,2,0
+153,Cinderace ex,320,0,0,280,2,0
+154,Lapras ex,220,2,0,,2,2
+155,Carracosta,160,3,1,150,1,0
+156,Crabominable,160,3,1,250,1,0
+157,Chewtle,80,2,0,60,1,0
+158,Drednaw,140,3,1,80,1,0
+159,Veluza,130,2,1,110,1,0
+160,Joltik,30,1,0,,1,1
+161,Galvantula ex,260,1,0,180,2,0
+162,Slowpoke,80,2,0,30,2,1
+163,Slowking,120,3,0,120,2,1
+164,Comfey,70,1,0,20,2,1
+165,Klink,60,2,0,20,2,1
+166,Klang,90,3,0,60,1,0
+167,Klinklang,140,3,1,130,1,0
+168,Meltan,70,1,0,30,2,1
+169,Duraludon,130,2,0,80,2,0
+170,Archaludon,180,2,1,160,1,0
+171,Raging Bolt,130,3,0,130,2,1
+172,Hoothoot,70,1,0,,1,1
+173,Noctowl,100,1,1,60,1,0
+174,Fan Rotom,70,1,1,70,1,0
+175,Bouffalant,100,2,1,130,1,0
+176,Terapagos ex,230,2,0,180,2,1
+177,Exeggcute,30,1,0,,1,1
+178,Zarude,120,1,0,80,2,0
+179,Black Kyurem ex,230,3,0,250,2,0
+180,Bruxish,110,1,1,50,1,0
+181,Quaxwell,100,1,0,40,1,0
+182,Quaquaval,170,2,1,120,1,0
+183,Smoochum,30,0,0,,1,1
+184,Latias ex,210,2,1,200,1,0
+185,Flittle,40,1,0,10,1,0
+186,Gimmighoul,70,2,0,50,2,1
+187,Trapinch,60,1,0,20,2,1
+188,Vibrava,90,1,0,50,2,1
+189,Flygon ex,310,1,0,130,2,0
+190,Archaludon ex,300,2,1,220,1,0
+191,Gholdengo,130,2,0,100,2,0
+192,Iron Crown,130,2,0,100,2,0
+193,Alolan Exeggutor ex,300,3,0,150,2,1
+194,Altaria,120,1,0,100,2,1
+195,Dialga,130,2,0,160,2,1
+196,Turtonator,120,3,0,100,2,1
+197,Swablu,50,1,0,10,1,0
+198,Durant ex,190,2,1,120,1,0
+199,Scatterbug,40,1,0,,1,1
+200,Spewpa,80,3,0,30,2,1
+201,Wo-Chien,130,3,0,130,2,0
+202,Victini,70,1,1,30,1,0
+203,Skeledirge,180,3,1,60,1,0
+204,Charcadet,80,2,0,70,2,0
+205,Scovillain ex,260,2,1,10,1,0
+206,Feebas,30,1,0,,1,1
+207,Milotic ex,270,2,1,160,1,0
+208,Shellos,70,2,0,30,1,0
+209,Chien-Pao,120,1,1,120,1,0
+210,Pikachu ex,200,1,1,300,1,0
+211,Magneton,100,1,1,40,1,0
+212,Rotom,80,1,0,,2,2
+213,Tapu Koko,120,1,0,90,2,1
+214,Togekiss,140,1,1,140,1,0
+215,Uxie,70,1,0,,1,1
+216,Mesprit,70,1,0,160,2,1
+217,Azelf,70,1,0,10,1,0
+218,Yamask,70,2,0,20,2,0
+219,Cofagrigus,120,2,0,100,2,1
+220,Espurr,60,1,0,20,2,1
+221,Meowstic,90,1,1,80,1,0
+222,Dedenne,70,1,0,30,2,1
+223,PalossandEX,280,4,0,160,2,1
+224,Annihilape,140,2,0,130,2,1
+225,Gastrodon,130,3,1,80,1,0
+226,Koraidon,130,2,0,110,2,0
+227,Deino,70,1,0,20,2,1
+228,Zweilous,100,2,0,60,2,1
+229,Hydreigon ex,330,3,0,200,2,0
+230,Pecharunt,80,1,1,10,1,0
+231,Tatsugiri ex,160,1,0,100,2,1
+232,Slaking ex,340,4,1,280,1,0
+233,Bouffalant,130,2,0,150,2,0
+234,Terapagos,120,2,0,100,2,1
+235,Budew,30,0,0,10,1,0
+236,Leafeon ex,270,2,0,230,2,1
+237,Cottonee,60,1,0,,1,1
+238,Whimsicott,100,1,1,40,1,0
+239,Flareon ex,270,2,0,280,2,0
+240,Seaking,110,1,1,60,1,0
+241,Vaporeon ex,280,2,0,280,2,0
+242,Feebas,30,1,0,,1,1
+243,Glaceon ex,270,1,0,110,2,1
+244,Jolteon ex,260,0,0,280,2,0
+245,Alakazam,140,1,0,10,2,1
+246,Espeon ex,270,1,0,160,2,1
+247,Swirlix,50,1,1,,1,1
+248,Umbreon ex,280,2,0,160,2,1
+249,Eevee ex,200,1,1,200,1,0
+250,Hoothoot,80,2,1,20,1,0
+251,Regigigas,160,4,0,100,1,0
+252,Caterpie,50,1,0,20,1,0
+253,Metapod,90,3,0,,1,1
+254,Butterfree,120,1,0,,1,1
+255,Maractus,110,2,1,20,1,0
+256,Magmortar,130,2,1,90,1,0
+257,N’s Darumaka,80,2,0,50,2,0
+258,N’s Darmanitan,140,3,0,90,2,1
+259,Volcanion ex,220,3,1,160,1,0
+260,Lotad,60,1,0,20,1,0
+261,Lombre,90,1,0,70,1,0
+262,Ludicolo,140,2,1,130,1,0
+263,Wailmer,130,3,0,60,1,0
+264,Wailord,240,4,0,10,1,0
+265,Iono’s Voltorb,70,1,0,20,1,0
+266,Iono’s Electrode,100,0,0,100,2,1
+267,N’s Joltik,40,1,0,30,1,0
+268,Iono’s Tadbulb,60,2,0,30,1,0
+269,Iono’s Bellibolt ex,280,2,1,230,1,0
+270,Iono’s Wattrel,60,1,0,10,1,0
+271,Iono’s Kilowattrel,120,1,1,70,1,0
+272,Lillie’s Clefairy ex,190,1,1,20,1,0
+273,Banette,90,1,0,70,2,1
+274,Beldum,60,1,0,30,2,0
+275,Metang,100,2,0,50,2,0
+276,Metagross,170,3,0,130,2,0
+277,N’s Sigilyph,110,1,0,20,2,1
+278,Lillie’s Cutiefly,30,0,0,,1,1
+279,Lillie’s Ribombee,70,0,1,50,1,0
+280,Lillie’s Comfey,70,1,0,30,2,1
+281,Swinub,70,2,0,10,2,1
+282,Piloswine,100,3,0,50,2,0
+283,Mamoswine ex,340,4,1,180,1,0
+284,Larvitar,70,1,0,20,1,0
+285,Pupitar,90,1,0,60,1,0
+286,Rockruff,70,1,0,20,2,1
+287,Lycanroc,120,2,1,40,1,0
+288,Hop’s Silicobra,80,2,0,20,2,1
+289,Hop’s Sandaconda,140,3,0,140,2,0
+290,Tyranitar,190,3,1,150,1,0
+291,N’s Purrloin,70,1,0,30,1,0
+292,N’s Zorua,70,1,0,20,1,0
+293,N’s Zoroark ex,280,2,1,,1,1
+294,N’s Klink,60,1,0,,1,1
+295,N’s Klang,90,3,0,40,2,0
+296,N’s Klinklang,160,3,0,50,2,1
+297,Magearna,90,1,1,20,1,0
+298,Hop’s Corviknight,170,2,0,150,2,0
+299,Hop’s Zacian ex,230,2,0,240,2,0
+300,Bagon,70,2,0,50,2,0
+301,Shelgon,100,2,0,80,2,0
+302,Salamence ex,320,2,0,300,2,0
+303,N’s Reshiram,130,2,0,170,2,1
+304,Hop’s Snorlax,150,4,1,140,1,0
+305,Dunsparce,70,1,0,20,2,1
+306,Dudunsparce ex,270,3,0,150,2,1
+307,Hop’s Rookidee,60,1,0,20,2,1
+308,Hop’s Corvisquire,90,1,0,80,2,0
+309,Hop’s Wooloo,70,1,0,50,1,0
+310,Hop’s Dubwool,120,2,1,80,1,0
+311,Hop’s Cramorant,110,1,0,120,1,0
+312,Sandy Shocks,120,2,0,60,2,0
+313,Miraidon ex,220,1,0,220,2,0
+314,Marill,70,1,0,10,1,0
+315,Azumarill,120,2,1,230,1,0
+316,Sylveon ex,270,2,0,160,2,1
+317,Eevee,50,1,1,30,1,0
+318,Ho-Oh,130,2,0,100,2,0
+319,Charcadet,70,1,0,20,1,0
+320,Ceruledge ex,270,2,0,280,2,0
+321,Petilil,50,1,0,30,1,0
+322,Lilligant,110,2,1,60,1,0
+323,Nymble,50,1,0,20,1,0
+324,Torchic,60,1,0,30,1,0
+325,Combusken,90,2,0,50,1,0
+326,Blaziken ex,320,2,1,200,1,0
+327,Slowpoke,70,2,0,30,2,0
+328,Pikachu ex,190,1,0,220,2,0
+329,Tapu Koko ex,200,0,0,60,1,0
+330,Sylveon,120,1,1,100,1,0
+331,XerneasEX,210,1,0,120,2,0
+332,Dhelmise,130,3,0,130,2,0
+333,Riolu,70,1,0,10,1,0
+334,Sneasel,60,0,0,20,1,0
+335,Bronzor,70,1,0,20,1,0
+336,Zacian ex,220,2,0,210,2,0
+337,LugiaEX,220,2,0,140,1,0
+338,Ethan's Pinsir,120,2,0,70,2,0
+339,Yanma,70,1,0,30,2,1
+340,Yanmega ex,280,1,1,210,1,0
+341,Cynthia's Roselia,70,1,0,20,1,0
+342,Cynthia's Roserade,130,1,1,80,1,0
+343,Shaymin,80,1,1,30,1,0
+344,Dwebble,70,2,0,,1,1
+345,Crustle,150,3,1,120,1,0
+346,Applin,40,1,0,10,1,0
+347,Dipplin,90,3,0,50,1,0
+348,Hydrapple,170,3,0,140,2,1
+349,Teal Mask Ogerpon,110,1,0,120,2,1
+350,Ponyta,70,1,0,,1,1
+351,Rapidash,110,1,1,60,1,0
+352,Ethan's Cyndaquil,70,1,0,30,1,0
+353,Ethan's Quilava,100,1,1,40,1,0
+354,Ethan's Typhlosion,170,2,0,160,2,0
+355,Ethan's Slugma,80,2,0,20,1,0
+356,Ethan's Magcargo,130,3,1,,1,1
+357,Ethan's Ho-Oh ex,230,2,1,160,1,0
+358,Hearthflame Mask Ogerpon,110,1,0,80,2,1
+359,Misty's Psyduck,70,1,1,30,1,0
+360,Misty's Staryu,70,1,0,20,1,0
+361,Misty's Starmie,100,1,0,60,1,0
+362,Misty's Magikarp,30,1,1,10,1,0
+363,Misty's Gyarados,180,4,0,120,2,1
+364,Misty's Lapras,110,1,0,60,2,1
+365,Cynthia's Feebas,30,1,0,10,1,0
+366,Cynthia's Milotic,130,2,0,60,1,0
+367,Buizel,70,1,0,30,2,0
+368,Floatzel,120,1,0,140,2,0
+369,Dondozo ex,260,4,0,120,2,0
+370,Wellspring Mask Ogerpon,110,1,0,100,2,1
+371,Electabuzz,90,2,0,50,1,0
+372,Electivire ex,280,4,0,180,2,0
+373,Ethan's Pichu,30,0,0,30,1,0
+374,Electrike,60,1,0,30,2,0
+375,Manectric,120,1,0,120,2,0
+376,Rotom,60,1,0,20,2,1
+377,Zeraora,100,1,0,210,2,0
+378,Ethan's Sudowoodo,110,1,0,20,2,1
+379,Cynthia's Gible,70,1,0,20,1,0
+380,Cynthia's Gabite,100,1,1,40,1,0
+381,Cynthia's Garchomp ex,330,0,0,260,2,0
+382,Mudbray,90,3,0,,1,1
+383,Mudsdale,150,3,1,130,1,0
+384,Arven's Toedscool,70,1,0,30,1,0
+385,Arven's Toedscruel,140,2,0,120,2,1
+386,Cornerstone Mask Ogerpon,110,1,0,100,2,1
+387,Cynthia's Spiritomb,70,1,0,,1,1
+388,Arven's Maschiff,70,2,0,50,2,0
+389,Arven's Mabosstiff ex,270,3,0,210,2,0
+390,Tauros,130,2,0,50,2,0
+391,Arven's Skwovet,60,1,0,10,1,0
+392,Arven's Greedent,120,2,1,50,1,0
+393,Pineco,70,2,0,10,1,0
+394,Shroomish,60,1,0,30,1,0
+395,Breloom,120,2,0,90,2,0
+396,Mow Rotom,70,1,0,20,2,1
+397,Fomantis,60,1,0,20,1,0
+398,Lurantis,120,1,0,130,2,0
+399,Team Rocket's Blipbug,60,1,0,,1,1
+400,Team Rocket's Tarountula,50,1,0,30,1,0
+401,Team Rocket's Spidops,130,2,1,,1,1
+402,Smoliv,60,1,0,10,1,0
+403,Dolliv,90,1,0,40,2,1
+404,Arboliva ex,310,2,0,160,2,1
+405,Growlithe,80,2,0,20,2,0
+406,Arcanine,140,3,0,100,2,0
+407,Team Rocket's Moltres ex,220,2,0,110,2,1
+408,Team Rocket's Houndour,70,1,0,20,1,0
+409,Team Rocket's Houndoom,130,2,0,120,2,1
+410,Torchic,70,1,0,10,2,1
+411,Combusken,100,2,0,20,2,1
+412,Blaziken,170,2,0,120,2,0
+413,Heat Rotom,80,2,0,,2,2
+414,Team Rocket's Articuno,120,1,1,60,1,0
+415,Clamperl,60,2,0,10,1,0
+416,Huntail,110,1,1,80,1,0
+417,Gorebyss,90,1,0,,1,1
+418,Snover,90,3,0,50,2,0
+419,Abomasnow,150,4,0,120,2,0
+420,Wash Rotom,80,2,0,20,2,1
+421,Arrokuda,70,1,0,30,1,0
+422,Barraskewda,130,1,0,60,2,0
+423,Cetoddle,100,3,0,80,2,0
+424,Cetitan ex,300,4,1,140,1,0
+425,Team Rocket's Zapdos,120,1,0,60,2,0
+426,Team Rocket's Mareep,60,1,0,10,2,1
+427,Team Rocket's Flaaffy,90,2,0,50,1,0
+428,Team Rocket's Ampharos,140,2,1,140,1,0
+429,Team Rocket's Drowzee,80,2,0,10,1,0
+430,Team Rocket's Hypno,130,2,0,40,2,1
+431,Team Rocket's Mewtwo ex,280,3,1,160,1,0
+432,Team Rocket's Wobbuffet,110,2,0,70,2,1
+433,Team Rocket's Chingling,30,0,0,,1,1
+434,Team Rocket's Mimikyu,60,0,0,,1,1
+435,Team Rocket's Dottler,80,2,0,30,2,1
+436,Team Rocket's Orbeetle,130,2,1,40,1,0
+437,Mankey,70,1,0,30,1,0
+438,Primeape,110,2,0,30,1,0
+439,Annihilape,150,2,1,160,1,0
+440,Team Rocket's Larvitar,70,1,0,10,1,0
+441,Team Rocket's Pupitar,100,2,0,30,1,0
+442,Team Rocket's Tyranitar,180,3,1,180,1,0
+443,Nosepass,80,3,0,40,2,0
+444,Probopass,140,3,0,70,2,0
+445,Meditite,70,1,0,10,1,0
+446,Medicham,120,1,0,50,1,0
+447,Regirock ex,230,3,0,140,2,1
+448,Team Rocket's Ekans,70,1,0,10,2,1
+449,Team Rocket's Arbok,130,2,1,30,1,0
+450,Team Rocket's Nidoran♀,70,1,0,30,1,0
+451,Team Rocket's Nidorina,90,2,0,50,2,1
+452,Team Rocket's Nidoqueen,170,3,0,130,2,0
+453,Team Rocket's Nidoran♂,70,1,0,30,2,0
+454,Team Rocket's Nidorino,100,2,0,60,2,0
+455,Team Rocket's Nidoking ex,330,3,0,240,2,0
+456,Team Rocket's Zubat,50,1,0,,1,1
+457,Team Rocket's Golbat,80,1,1,30,1,0
+458,Team Rocket's Crobat ex,310,1,1,120,1,0
+459,Team Rocket's Grimer,80,3,0,,1,1
+460,Team Rocket's Muk,150,4,0,40,2,1
+461,Team Rocket's Koffing,70,1,1,30,1,0
+462,Team Rocket's Weezing,130,2,0,,1,1
+463,Team Rocket's Murkrow,80,1,0,30,2,1
+464,Team Rocket's Sneasel,80,1,0,20,2,1
+465,Forretress,130,2,0,20,2,1
+466,Skarmory,110,1,0,60,2,1
+467,Zamazenta,130,2,0,70,1,0
+468,Team Rocket's Rattata,50,1,0,10,1,0
+469,Team Rocket's Raticate,90,1,0,90,1,0
+470,Team Rocket's Meowth,70,1,0,,2,2
+471,Team Rocket's Persian ex,260,2,0,140,2,1
+472,Kangaskhan,120,2,0,50,2,1
+473,Team Rocket's Porygon,60,1,0,,1,1
+474,Team Rocket's Porygon2,90,1,0,,1,1
+475,Team Rocket's Porygon-Z,140,1,1,,1,1
+476,Taillow,60,1,0,20,1,0
+477,Swellow,100,0,0,70,2,1
+478,Squawkabilly,70,1,0,20,1,0
+479,Snivy,70,1,0,30,2,0
+480,Servine,100,1,0,60,2,0
+481,Serperior ex,320,2,1,150,1,0
+482,Pansage,70,1,0,30,2,1
+483,Simisage,100,1,0,70,1,0
+484,Petilil,60,1,0,10,2,1
+485,Lilligant,100,1,0,70,2,0
+486,Maractus,100,1,0,50,2,0
+487,Karrablast,60,1,1,10,1,0
+488,Foongus,50,1,0,,1,1
+489,Amoonguss,120,2,0,60,2,0
+490,Victini,80,1,0,120,1,0
+491,Darumaka,80,2,0,30,1,0
+492,Darmanitan,140,2,0,180,2,0
+493,Litwick,60,1,0,,1,1
+494,Lampent,80,1,0,50,1,0
+495,Chandelure,150,2,0,180,2,0
+496,Larvesta,60,1,0,10,1,0
+497,Volcarona,120,1,1,70,1,0
+498,Panpour,70,1,0,30,2,1
+499,Simipour,100,1,0,70,1,0
+500,Tympole,60,1,0,,1,1
+501,Palpitoad,90,2,0,60,2,1
+502,Seismitoad,170,3,0,160,2,1
+503,Tirtouga,100,3,0,80,2,1
+504,Carracosta,180,3,1,150,1,0
+505,Alomomola,110,1,1,70,1,0
+506,Cubchoo,70,2,0,10,1,0
+507,Beartic,150,3,0,150,2,1
+508,Cryogonal,90,1,0,30,2,0
+509,Kyurem ex,230,2,0,130,2,0
+510,Emolga,70,0,0,20,2,1
+511,Tynamo,40,0,0,,1,1
+512,Eelektrik,90,2,1,50,1,0
+513,Eelektross,160,3,0,60,2,1
+514,Thundurus,120,1,0,110,2,1
+515,Zekrom ex,230,2,0,130,2,0
+516,Munna,70,1,0,10,2,1
+517,Musharna,120,2,0,50,2,1
+518,Solosis,40,1,0,10,1,0
+519,Duosion,70,1,0,30,2,1
+520,Reuniclus,140,1,0,40,2,1
+521,Elgyem,60,1,0,40,2,1
+522,Beheeyem,90,1,0,80,2,1
+523,Golett,90,3,0,60,1,0
+524,Golurk,160,4,0,200,2,1
+525,Meloetta ex,200,1,1,30,1,0
+526,Drilbur,70,1,0,30,2,0
+527,Excadrill ex,270,3,0,200,2,0
+528,Timburr,70,2,0,50,2,0
+529,Gurdurr,100,3,0,60,2,0
+530,Conkeldurr,140,3,1,100,1,0
+531,Throh,130,2,0,,1,1
+532,Dwebble,70,2,0,20,2,1
+533,Crustle,150,3,1,80,1,0
+534,Landorus,130,2,0,110,2,1
+535,Venipede,80,3,0,,1,1
+536,Whirlipede,100,3,0,30,1,0
+537,Scolipede,160,3,1,90,1,0
+538,Sandile,70,2,0,10,1,0
+539,Krokorok,100,2,0,40,1,0
+540,Krookodile,170,3,0,120,2,0
+541,Vullaby,70,1,0,10,1,0
+542,Mandibuzz,110,1,1,90,1,0
+543,Escavalier,130,3,0,90,1,0
+544,Pawniard,60,1,0,10,1,0
+545,Bisharp,120,2,0,60,2,0
+546,Cobalion,120,2,0,80,2,0
+547,Genesect ex,220,2,1,150,1,0
+548,Axew,70,2,0,,1,1
+549,Fraxure,100,2,0,90,2,0
+550,Haxorus,170,3,0,80,2,1
+551,Pidove,60,1,0,10,2,1
+552,Tranquill,80,0,0,40,1,0
+553,Unfezant,150,0,0,120,2,1
+554,Audino,100,1,0,30,1,0
+555,Minccino,60,1,0,,1,1
+556,Cinccino,100,1,0,20,1,0
+557,Sewaddle,50,1,0,20,1,0
+558,Swadloon,80,2,1,40,1,0
+559,Leavanny,130,1,0,90,2,1
+560,Cottonee,60,1,0,10,1,0
+561,Whimsicott ex,230,0,0,,2,2
+562,Deerling,70,1,0,30,1,0
+563,Sawsbuck,130,2,0,100,2,0
+564,Shelmet,60,3,1,10,1,0
+565,Accelgor,100,1,0,50,1,0
+566,Virizion,120,1,0,130,2,0
+567,Tepig,70,1,0,30,2,0
+568,Pignite,110,3,0,80,2,0
+569,Emboar,180,4,1,120,1,0
+570,Pansear,70,1,0,30,2,1
+571,Simisear,100,1,0,70,1,0
+572,Heatmor,120,2,0,60,2,1
+573,Reshiram ex,230,2,0,130,2,0
+574,Oshawott,70,1,0,30,2,0
+575,Dewott,100,1,0,,1,1
+576,Samurott,160,2,1,30,1,0
+577,Basculin,90,1,0,50,2,0
+578,Ducklett,70,1,0,20,2,1
+579,Swanna,120,1,0,120,2,0
+580,Vanillite,60,1,0,20,2,0
+581,Vanillish,90,2,0,50,2,0
+582,Vanilluxe,150,2,0,60,2,1
+583,Keldeo ex,210,2,0,120,2,0
+584,Blitzle,60,1,0,30,2,0
+585,Zebstrika,120,1,0,100,2,0
+586,Joltik,40,1,0,30,1,0
+587,Galvantula,90,1,0,,1,1
+588,Stunfisk,110,2,0,50,2,0
+589,Woobat,60,1,0,10,1,0
+590,Swoobat,90,1,0,50,2,1
+591,Sigilyph,120,1,0,70,2,1
+592,Yamask,70,2,0,20,1,0
+593,Cofagrigus,120,2,0,60,2,1
+594,Gothita,70,1,0,20,1,0
+595,Gothorita,90,1,0,40,2,1
+596,Gothitelle,150,2,1,90,1,0
+597,Frillish,80,3,0,20,1,0
+598,Jellicent ex,270,3,1,80,1,0
+599,Roggenrola,80,2,0,30,2,1
+600,Boldore,110,3,0,90,2,0
+601,Gigalith,170,3,0,160,2,1
+602,Sawk,110,1,0,90,2,0
+603,Archen,80,1,0,30,1,0
+604,Archeops,140,1,1,100,1,0
+605,Mienfoo,60,1,0,20,1,0
+606,Mienshao,100,1,0,80,2,0
+607,Terrakion,140,3,0,100,2,0
+608,Purrloin,60,1,0,,1,1
+609,Liepard,110,1,0,50,1,0
+610,Scraggy,70,1,0,30,2,0
+611,Scrafty,120,2,0,,1,1
+612,Trubbish,70,2,0,20,2,0
+613,Garbodor,140,3,0,120,2,0
+614,Zorua,70,1,0,30,1,0
+615,Zoroark,120,1,0,,2,2
+616,Deino,80,2,0,50,2,0
+617,Zweilous,110,3,0,100,2,1
+618,Hydreigon ex,330,3,1,200,1,0
+619,Ferroseed,70,2,0,40,2,0
+620,Ferrothorn,140,3,0,130,2,1
+621,Klink,60,1,0,10,1,0
+622,Klang,90,2,0,50,1,0
+623,Klinklang,150,3,1,120,1,0
+624,Durant,110,1,0,50,2,0
+625,Druddigon,120,2,0,90,2,0
+626,Patrat,60,1,0,10,2,1
+627,Watchog,90,1,0,80,2,1
+628,Lillipup,60,1,0,10,1,0
+629,Herdier,90,1,0,70,2,1
+630,Stoutland,160,3,0,100,2,1
+631,Bouffalant ex,220,2,1,100,1,0
+632,Rufflet,70,1,0,20,2,0
+633,Braviary,140,1,0,130,2,0
+634,Tornadus,120,1,0,100,2,1
+635,Steven's Baltoy,60,1,0,20,2,1
+636,Steven's Claydol,120,2,0,220,2,0
+637,Steven's Carbink,80,2,1,80,1,0
+638,Steven's Skarmory,120,1,0,50,2,0
+639,Steven's Beldum,70,1,0,30,1,0
+640,Steven's Metang,100,2,0,70,1,0
+641,Steven's Metagross ex,340,3,1,200,1,0
+642,Marnie's Purrloin,60,1,0,20,1,0
+643,Marnie's Liepard,100,1,0,70,1,0
+644,Marnie's Scraggy,70,1,0,50,1,0
+645,Marnie's Scrafty,120,2,0,160,2,0
+646,Marnie's Impidimp,70,1,0,10,2,1
+647,Marnie's Morgrem,100,1,0,60,1,0
+648,Marnie's Grimmsnarl ex,320,2,1,180,1,0
+649,Marnie's Morpeko,70,0,0,20,1,0
+650,Bulbasaur,80,2,0,10,1,0
+651,Ivysaur,110,3,0,60,1,0
+652,Mega Venusaur ex,380,4,1,240,1,0
+653,Exeggcute,60,1,0,,1,1
+654,Exeggutor,140,2,0,60,2,0
+655,Celebi,80,1,0,30,2,1
+656,Seedot,60,1,0,20,2,1
+657,Nuzleaf,100,2,0,50,2,0
+658,Shiftry,160,2,0,100,2,1
+659,Vulpix,70,1,0,20,2,0
+660,Ninetales,120,1,0,60,2,1
+661,Numel,80,2,0,30,2,1
+662,Mega Camerupt ex,340,4,0,280,2,0
+663,Volcanion,130,2,0,130,2,1
+664,Scorbunny,70,1,0,30,1,0
+665,Raboot,100,1,0,40,1,0
+666,Cinderace,160,0,1,50,1,0
+667,Corphish,80,2,0,30,2,0
+668,Gimmighoul,70,2,0,10,1,0
+669,Sandshrew,70,1,0,20,2,0
+670,Sandslash,120,1,0,100,2,0
+671,Onix,120,4,0,100,2,0
+672,Tyrogue,30,0,0,10,1,0
+673,Makuhita,80,2,0,30,2,0
+674,Hariyama,150,3,1,210,1,0
+675,Lunatone,110,1,1,50,1,0
+676,Solrock,110,1,0,70,1,0
+677,Riolu,80,2,0,30,1,0
+678,Mega Lucario ex,340,2,0,270,2,0
+679,Croagunk,70,1,0,20,1,0
+680,Toxicroak,130,1,0,70,1,0
+681,Marshadow,90,1,0,60,1,0
+682,Stonjourner,130,2,0,140,2,0
+683,Nacli,70,2,0,10,1,0
+684,Naclstack,110,3,0,50,1,0
+685,Garganacl,180,4,1,130,1,0
+686,Crawdaunt,130,3,0,130,2,0
+687,Mega Absol ex,280,2,0,200,2,1
+688,Spiritomb,80,1,1,10,1,0
+689,Yveltal,110,0,0,110,2,0
+690,Nickit,70,1,0,20,1,0
+691,Thievul,120,1,0,60,2,0
+692,Shroodle,60,1,0,20,1,0
+693,Grafaiai,100,1,0,90,1,0
+694,Steelix,200,4,0,140,2,0
+695,Mega Mawile ex,270,2,0,260,2,1
+696,Dialga,140,2,0,80,2,0
+697,Tinkatink,70,1,0,20,1,0
+698,Tinkatuff,90,2,1,30,1,0
+699,Tinkaton,160,2,0,,1,1
+700,Gholdengo,130,2,0,100,2,1
+701,Spearow,60,1,0,10,1,0
+702,Fearow,100,1,0,,1,1
+703,Miltank,120,2,0,60,2,1
+704,Yungoos,70,1,0,20,2,1
+705,Gumshoos,100,1,1,50,1,0
+706,Tangela,80,2,0,30,2,1
+707,Tangrowth,150,4,0,120,2,0
+708,Chikorita,70,1,0,20,1,0
+709,Bayleef,110,2,0,50,1,0
+710,Meganium,160,2,1,140,1,0
+711,Shuckle,80,1,1,30,1,0
+712,Nincada,50,1,0,20,1,0
+713,Ninjask,80,0,1,90,1,0
+714,Dhelmise,120,2,0,30,1,0
+715,Litleo,70,2,0,30,1,0
+716,Pyroar,130,2,1,70,1,0
+717,Sizzlipede,80,2,0,50,2,0
+718,Centiskorch,140,3,0,140,2,0
+719,Chi-Yu,110,1,0,40,1,0
+720,Mantine,110,1,0,50,2,1
+721,Kyogre,150,3,0,130,2,1
+722,Snover,90,3,0,30,2,0
+723,Mega Abomasnow ex,350,4,0,200,2,1
+724,Clauncher,80,2,0,50,1,0
+725,Clawitzer,130,2,1,210,1,0
+726,Sobble,70,1,0,30,1,0
+727,Drizzile,100,1,0,,1,1
+728,Inteleon,150,1,0,110,2,1
+729,Snom,50,1,0,,1,1
+730,Frosmoth,110,2,0,20,1,0
+731,Eiscue,110,1,0,90,2,0
+732,Magnemite,70,1,0,10,1,0
+733,Magneton,90,2,0,30,1,0
+734,Magnezone,160,3,0,160,2,0
+735,Raikou,120,1,0,30,1,0
+736,Electrike,70,1,0,30,1,0
+737,Mega Manectric ex,330,0,0,200,2,0
+738,Pachirisu,70,1,0,10,1,0
+739,Helioptile,70,1,0,,1,1
+740,Heliolisk,120,1,0,70,2,0
+741,Abra,50,1,0,10,1,0
+742,Kadabra,80,1,1,30,1,0
+743,Alakazam,140,1,1,,1,1
+744,Jynx,110,1,0,30,1,0
+745,Ralts,70,1,0,10,2,1
+746,Kirlia,100,1,0,30,2,1
+747,Mega Gardevoir ex,360,2,0,,2,2
+748,Shedinja,60,0,1,,1,1
+749,Spoink,70,1,0,,1,1
+750,Grumpig,120,2,1,60,1,0
+751,Xerneas,120,1,0,120,2,1
+752,Greavard,80,3,0,40,2,0
+753,Houndstone,140,3,0,130,2,0
+754,Mega Latias ex,280,1,0,300,2,0
+755,Latios,130,1,1,130,1,0
+756,Mega Kangaskhan ex,300,3,1,200,1,0
+757,Delibird,90,1,0,30,2,1
+758,Buneary,70,1,0,10,2,1
+759,Lopunny,110,1,0,60,2,0
+760,Stufful,70,2,0,20,2,0
+761,Bewear,130,3,0,100,2,0
+762,Snubbull,70,1,0,20,1,0
+763,Granbull,130,2,0,90,2,0
+764,Cresselia,120,1,0,90,2,1
+765,Meloetta,90,1,0,50,2,1
+766,Mega Diancie ex,270,1,1,,1,1
+767,Mimikyu,70,1,0,20,2,1
+768,Milcery,50,1,0,10,1,0
+769,Alcremie,90,1,0,,1,1
+770,Gastly,70,1,0,10,1,0
+771,Haunter,100,1,0,40,1,0
+772,Mega Gengar ex,350,2,1,230,1,0
+773,Murkrow,60,1,0,10,1,0
+774,Honchkrow,130,1,0,120,2,0
+775,Sableye,80,1,0,20,1,0
+776,Absol,110,1,0,60,2,1
+777,Eternatus,150,2,0,130,2,0
+778,Oddish,50,1,0,20,1,0
+779,Gloom,70,1,0,20,1,0
+780,Vileplume,150,2,0,60,2,0
+781,Mega Heracross ex,280,2,0,170,2,0
+782,Lotad,70,1,0,30,1,0
+783,Lombre,90,1,0,30,1,0
+784,Ludicolo,160,2,1,120,1,0
+785,Genesect,120,2,0,110,2,1
+786,Nymble,50,1,0,,1,1
+787,Lokix,120,1,0,150,2,0
+788,Charmander,80,2,1,20,1,0
+789,Charmeleon,110,2,0,40,1,0
+790,Mega Charizard X ex,360,2,0,,1,1
+791,Moltres,120,1,0,20,1,0
+792,Darumaka,80,2,0,10,1,0
+793,Darmanitan,150,3,0,40,1,0
+794,Reshiram,130,2,0,240,2,0
+795,Oricorio ex,190,1,1,110,1,0
+796,Charcadet,70,2,0,10,2,1
+797,Ceruledge,140,2,0,220,1,0
+798,Seel,80,2,0,20,1,0
+799,Dewgong,130,2,1,,1,1
+800,Swinub,70,2,0,20,2,0
+801,Piloswine,100,3,0,70,2,0
+802,Mamoswine,180,4,0,200,2,0
+803,Suicune,130,2,0,30,1,0
+804,Piplup,70,1,0,20,2,1
+805,Prinplup,100,2,0,70,2,0
+806,Rotom ex,190,1,1,130,1,0
+807,Yamper,70,1,0,20,1,0
+808,Boltund,130,1,0,70,1,0
+809,Pawmi,60,1,0,10,2,1
+810,Pawmo,90,1,0,60,1,0
+811,Pawmot,140,1,0,130,1,0
+812,Misdreavus,70,1,0,20,1,0
+813,Mismagius ex,260,1,1,150,1,0
+814,Cottonee,60,1,0,,1,1
+815,Whimsicott,90,1,0,50,2,1
+816,Zacian,130,2,0,50,1,0
+817,Bramblin,50,1,0,,1,1
+818,Brambleghast,100,2,1,80,1,0
+819,Paldean Tauros,130,2,0,70,2,1
+820,Gligar,70,1,0,10,1,0
+821,Gliscor,120,1,0,50,1,0
+822,Trapinch,70,1,0,,1,1
+823,Vibrava,90,1,0,60,1,0
+824,Flygon,150,1,1,130,1,0
+825,Sneasel,70,1,0,30,2,0
+826,Weavile,90,1,0,60,2,0
+827,Carvanha,70,1,0,30,1,0
+828,Mega Sharpedo ex,330,0,0,120,2,0
+829,Seviper,120,1,1,120,1,0
+830,Sandile,70,2,0,20,2,0
+831,Krokorok,100,2,0,60,2,0
+832,Krookodile,170,3,0,160,2,0
+833,Toxel,70,1,0,20,2,1
+834,Toxtricity,140,2,1,100,1,0
+835,Empoleon ex,320,2,1,210,1,0
+836,Bronzor,80,2,0,30,2,1
+837,Bronzong,140,3,0,,2,2
+838,Togedemaru,80,1,0,30,2,1
+839,Duraludon,130,2,0,70,1,0
+840,Archaludon,180,2,0,120,1,0
+841,Jigglypuff,70,1,0,,1,1
+842,Wigglytuff,120,2,0,100,2,1
+843,Aipom,70,1,0,20,1,0
+844,Ambipom,110,1,0,60,2,0
+845,Smeargle,80,1,0,40,2,1
+846,Zigzagoon,70,1,0,30,1,0
+847,Linoone,100,1,1,70,1,0
+848,Buneary,70,1,0,20,2,1
+849,Mega Lopunny ex,330,1,0,160,2,0
+850,Wurmple,60,1,0,20,1,0
+851,Silcoon,90,3,1,30,1,0
+852,Beautifly,130,1,0,40,2,1
+853,Cascoon,90,3,0,,1,1
+854,Dustox,140,1,1,100,1,0
+855,Entei,140,3,0,30,1,0
+856,Numel,80,3,1,20,1,0
+857,Camerupt,140,3,0,170,2,0
+858,Psyduck,70,1,1,20,1,0
+859,Golduck,120,1,1,60,1,0
+860,Snorunt,70,1,0,10,1,0
+861,Mega Froslass ex,310,1,0,150,2,1
+862,N's Vanillite,60,1,0,20,2,1
+863,N's Vanillish,100,1,0,60,2,0
+864,N's Vanilluxe,150,2,0,120,2,1
+865,Snom,50,1,0,20,1,0
+866,Frosmoth,110,2,1,90,1,0
+867,Glastrier,130,2,0,130,2,0
+868,Mega Eelektross ex,350,2,0,190,2,0
+869,Stunfisk,110,2,0,30,1,0
+870,Helioptile,70,1,0,30,1,0
+871,Heliolisk,120,1,1,,1,1
+872,Tapu Koko,120,1,0,130,2,1
+873,Team Rocket's Exeggcute,60,1,0,10,1,0
+874,Team Rocket's Exeggutor,140,3,0,150,2,1
+875,Misdreavus,60,1,0,,1,1
+876,Mismagius,110,1,0,60,1,0
+877,Rotom,60,1,0,,2,2
+878,Hop's Phantump,70,2,0,10,1,0
+879,Hop's Trevenant,140,2,0,90,2,0
+880,Spectrier,120,1,0,30,2,1
+881,Team Rocket's Diglett,60,1,0,,1,1
+882,Team Rocket's Dugtrio,100,1,1,50,1,0
+883,Meditite,70,1,0,10,2,1
+884,Medicham,120,1,0,150,1,0
+885,Pancham,70,2,0,20,1,0
+886,Mega Hawlucha ex,250,1,1,120,1,0
+887,Rolycoly,80,3,0,20,1,0
+888,Carkol,110,3,0,60,2,0
+889,Coalossal,180,4,0,220,2,0
+890,Okidogi,140,3,0,80,2,0
+891,Team Rocket's Honchkrow,130,1,0,100,2,1
+892,Galarian Zigzagoon,70,1,0,10,1,0
+893,Galarian Linoone,90,2,0,50,2,0
+894,Galarian Obstagoon,170,2,0,160,2,1
+895,Scraggy,80,2,0,20,1,0
+896,Mega Scrafty ex,330,2,1,160,1,0
+897,Pangoro,140,3,0,80,2,0
+898,Pecharunt,80,1,1,20,1,0
+899,Pawniard,70,1,0,10,1,0
+900,Bisharp,120,1,0,50,1,0
+901,Kingambit,170,3,1,180,1,0
+902,Dratini,80,2,0,30,1,0
+903,Dragonair,100,2,1,60,1,0
+904,Mega Dragonite ex,370,2,1,330,1,0
+905,Rayquaza,120,1,0,130,2,0
+906,N's Zekrom,130,2,0,250,2,0
+907,Noibat,70,1,0,30,2,1
+908,Noivern,120,0,0,70,2,0
+909,Erika's Oddish,60,1,0,30,1,0
+910,Erika's Gloom,90,1,0,50,1,0
+911,Erika's Vileplume ex,310,2,1,160,1,0
+912,Erika's Bellsprout,60,1,0,20,1,0
+913,Erika's Weepinbell,90,2,0,70,2,0
+914,Erika's Victreebel,150,3,0,130,2,1
+915,Erika's Tangela,80,2,1,50,1,0
+916,Scyther,90,1,0,60,2,0
+917,Chikorita,70,1,0,30,2,1
+918,Bayleef,100,2,0,60,1,0
+919,Mega Meganium ex,360,2,0,70,1,0
+920,Tapu Bulu,140,3,0,220,1,0
+921,Dipplin,90,3,0,20,1,0
+922,Sprigatito,60,1,0,,1,1
+923,Floragato,90,1,0,30,1,0
+924,Meowscarada,160,1,1,90,1,0
+925,Capsakid,70,1,0,20,1,0
+926,Charmander,80,1,0,30,1,0
+927,Charmeleon,100,1,0,50,1,0
+928,Mega Charizard Y ex,360,1,0,280,1,0
+929,Magmar,80,2,0,30,1,0
+930,Tepig,80,2,0,20,1,0
+931,Pignite,110,3,0,70,1,0
+932,Mega Emboar ex,380,4,0,320,1,0
+933,Larvesta,70,2,0,20,2,0
+934,Centiskorch,130,2,0,130,2,0
+935,Fuecoco,80,2,0,20,1,0
+936,Crocalor,110,3,0,30,1,0
+937,Totodile,80,1,0,40,1,0
+938,Croconaw,100,2,0,50,1,0
+939,Mega Feraligatr ex,370,3,0,200,1,0
+940,Glalie,120,2,0,140,2,1
+941,Spheal,70,2,0,10,1,0
+942,Sealeo,100,3,0,60,2,0
+943,Walrein,170,3,0,170,2,0
+944,Regice ex,230,3,0,140,2,1
+945,Froakie,60,1,0,20,1,0
+946,Cramorant,110,1,0,120,2,0
+947,Quaxly,60,1,0,10,1,0
+948,Pikachu,70,1,0,30,2,0
+949,Raichu,130,1,0,150,2,0
+950,Magnemite,60,1,0,20,1,0
+951,Voltorb ex,170,1,0,100,1,0
+952,Zapdos,110,1,0,80,2,0
+953,Zapdos,120,2,0,190,2,1
+954,Luxray ex,310,1,0,250,2,0
+955,Helioptile,60,1,0,10,2,1
+956,Zeraora,120,1,0,20,1,0
+957,Miraidon ex,220,1,0,120,2,0
+958,Clefable,120,2,0,100,2,1
+959,Togepi,50,1,0,30,1,0
+960,Togetic,90,1,0,30,1,0
+961,Marill,70,1,0,20,2,1
+962,Azumarill ex,270,2,1,60,1,0
+963,Shuppet,60,1,0,20,1,0
+964,Beheeyem,100,1,0,,1,1
+965,Swirlix,60,1,0,20,1,0
+966,Slurpuff,120,2,0,70,2,0
+967,Fidough,60,2,0,10,2,1
+968,Dachsbun ex,250,2,1,130,1,0
+969,Scream Tail ex,190,1,0,120,2,1
+970,Fezandipiti,120,1,1,,1,1
+971,Iron Boulder,140,3,0,170,1,0
+972,Hitmontop,100,1,0,50,2,1
+973,Groudon,140,3,0,150,2,0
+974,Riolu,70,1,0,30,1,0
+975,Stunfisk ex,210,2,0,100,2,0
+976,Carbink,90,1,1,70,1,0
+977,Crabrawler,90,3,0,50,2,0
+978,Passimian,110,1,0,,1,1
+979,Koraidon ex,230,2,0,200,2,0
+980,Venipede,80,3,0,40,2,1
+981,Whirlipede,100,3,0,60,2,1
+982,Scolipede,170,3,0,160,2,1
+983,Vullaby,70,1,0,20,1,0
+984,Mandibuzz ex,260,1,0,160,2,0
+985,Hoopa,120,2,0,130,2,1
+986,Brute Bonnet,120,3,0,50,2,1
+987,Mawile,90,1,0,90,2,1
+988,Registeel ex,230,3,0,140,2,1
+989,Bronzor,60,1,0,20,1,0
+990,Togedemaru ex,190,1,0,80,2,0
+991,Melmetal,160,4,0,230,2,0
+992,Duraludon,130,2,0,130,2,0
+993,Orthworm ex,220,4,1,150,1,0
+994,Fraxure,100,2,1,80,1,0
+995,Haxorus,170,2,0,230,2,1
+996,Larry's Dunsparce,70,0,0,10,1,0
+997,Larry's Dudunsparce ex,270,3,0,,1,1
+998,Slakoth,60,2,0,,1,1
+999,Vigoroth,90,2,0,50,1,0
+1000,Skitty,60,1,0,20,1,0
+1001,Delcatty,100,1,0,40,2,1
+1002,Zangoose ex,200,1,0,180,2,0
+1003,Larry's Starly,60,1,0,10,2,1
+1004,Larry's Staravia,90,1,0,50,2,0
+1005,Larry's Staraptor,150,1,0,150,2,0
+1006,Mega Audino ex,270,1,0,20,2,1
+1007,Larry's Rufflet,70,1,0,20,1,0
+1008,Larry's Braviary,130,1,0,120,2,0
+1009,Larry's Komala,90,2,1,,1,1
+1010,Drampa,130,2,0,120,2,0
+1011,Spinarak,60,1,0,10,1,0
+1012,Ariados,110,1,0,50,1,0
+1013,Shaymin,70,0,0,30,2,1
+1014,Snivy,70,1,0,30,1,0
+1015,Servine,100,1,0,40,1,0
+1016,Serperior,160,2,0,100,2,1
+1017,Scatterbug,40,1,0,20,1,0
+1018,Spewpa,80,3,0,,1,1
+1019,Vivillon,120,1,1,60,1,0
+1020,Rowlet,80,2,0,30,2,1
+1021,Dartrix,100,2,0,90,2,0
+1022,Decidueye ex,320,2,1,240,1,0
+1023,Fletchinder,90,1,0,60,1,0
+1024,Talonflame,150,1,1,110,1,0
+1025,Salandit,70,1,0,20,1,0
+1026,Salazzle ex,260,1,0,100,2,1
+1027,Turtonator,120,2,1,80,1,0
+1028,Seel,80,2,0,30,2,0
+1029,Dewgong,130,2,1,60,1,0
+1030,Staryu,70,1,0,20,1,0
+1031,Mega Starmie ex,330,2,0,210,2,0
+1032,Amaura,100,3,0,50,1,0
+1033,Aurorus,170,3,1,150,1,0
+1034,Volcanion,130,3,0,50,2,1
+1035,Shinx,70,1,0,,1,1
+1036,Luxio,90,1,1,40,1,0
+1037,Luxray,150,0,0,200,2,1
+1038,Dedenne,70,1,0,30,2,1
+1039,Clefairy,70,1,0,30,2,1
+1040,Mega Clefable ex,320,1,1,120,1,0
+1041,Mawile,110,2,0,,1,1
+1042,Espurr,60,1,0,10,2,1
+1043,Meowstic,100,1,0,30,2,1
+1044,Spritzee,70,1,0,10,2,1
+1045,Aromatisse,120,1,1,50,1,0
+1046,Nosepass,90,3,0,40,1,0
+1047,Probopass,140,3,0,260,2,0
+1048,Hippopotas,100,4,0,60,2,0
+1049,Hippowdon,150,4,0,130,2,0
+1050,Landorus,120,1,0,120,2,0
+1051,Binacle,80,2,0,30,2,1
+1052,Barbaracle,130,2,1,80,1,0
+1053,Tyrunt,100,3,0,,1,1
+1054,Tyrantrum,180,3,1,160,1,0
+1055,Hawlucha,70,0,0,30,1,0
+1056,Mega Zygarde ex,310,2,0,200,2,1
+1057,Gastly,70,1,0,30,1,0
+1058,Haunter,100,1,0,,1,1
+1059,Gengar,130,1,1,10,1,0
+1060,Skorupi,80,2,0,20,1,0
+1061,Drapion,140,3,0,100,2,0
+1062,Yveltal ex,210,1,0,210,2,1
+1063,Chien-Pao,120,1,0,80,2,0
+1064,Mega Skarmory ex,260,0,0,220,1,0
+1065,Honedge,70,2,0,10,1,0
+1066,Doublade,100,2,0,,1,1
+1067,Aegislash,150,3,0,230,2,0
+1068,Klefki,70,1,0,30,1,0
+1069,Rattata,40,1,0,30,1,0
+1070,Raticate,90,1,0,20,2,1
+1071,Meowth ex,170,1,1,60,1,0
+1072,Snorlax,160,4,0,160,2,1
+1073,Bunnelby,70,1,0,10,1,0
+1074,Diggersby,150,4,0,140,2,0
+1075,Fletchling,60,1,0,20,2,1
+1076,Furfrou,90,1,0,30,2,1
