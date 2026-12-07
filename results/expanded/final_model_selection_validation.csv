@@ -1,0 +1,6 @@
+turn,feature_set,model,feature_columns,train_games,validation_games,validation_accuracy
+2,B_original_17,decision_tree,17,3494,749,0.5380507343124166
+4,C_without_ability,neural_network,23,3449,743,0.6110363391655451
+6,B_original_17,neural_network,17,3387,729,0.6529492455418381
+8,C_without_ability,neural_network,23,3239,702,0.7307692307692307
+10,C_without_fixed_damage,l1_logistic,23,2797,605,0.7537190082644628
