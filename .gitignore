@@ -46,3 +46,7 @@ data/raw/
 *.tmp
 *.temp
 *~
+
+# Temporary expanded-data experiment outputs
+data/processed/game_states_sample.csv
+data/processed/card_damage_review.csv
