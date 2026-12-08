@@ -8,12 +8,14 @@ What is in here:
   3. Data summary (game lengths, how many games reach each turn) and checkpoint choice
   4. Results table: every model scored on the VALIDATION split at each checkpoint turn
   5. PCA pictures: how mixed or separated the two winners look at each checkpoint turn
+  6. Clustering: group validation games into similar types and check model accuracy per group
 
 Run from the repo root:
   python3 src/evaluate.py                     check data + split, print summaries
   python3 src/evaluate.py results             build and save the results tables
   python3 src/evaluate.py results --turns 4 8 use your own checkpoint turns
   python3 src/evaluate.py pca                 draw the PCA pictures (also accepts --turns)
+  python3 src/evaluate.py clusters            per-cluster accuracy (also accepts --turns and --k)
 """
 
 import argparse
@@ -25,6 +27,7 @@ matplotlib.use("Agg")  # draw straight to image files, no pop-up window
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -52,6 +55,18 @@ CHECKPOINT_TURNS = None
 PRIZE_FEATURES = ["p1_prizes_remaining", "p2_prizes_remaining"]
 NOT_FEATURES = ["game_id", "source_date", "turn", "p1_wins", "split"]  # ids, label, split name
 TREE_DEPTH = 3  # models.main() calls train_tree() with its default depth, which is 3
+
+# Clustering settings
+CLUSTER_TURNS = [6, 8, 10]  # turns where the models do better than guessing
+ELBOW_KS = range(1, 9)  # numbers of clusters tried for the elbow plot
+# Number of clusters. None = use the elbow suggestion. Either one number for every turn,
+# or one per turn, e.g. CLUSTER_K = {6: 3, 8: 4, 10: 3}. The --k option overrides this.
+CLUSTER_K = 3  # elbow curves bend only weakly; 3 keeps about 40-50 validation games per cluster
+# Rare yes/no features left out of CLUSTERING only (models still use them). After scaling, a value
+# that only a handful of games have looks extremely far away, so k-means wasted whole clusters on
+# those few games: P2 went first in only 7 games, and status flags appear in 3-6 training games.
+CLUSTER_EXCLUDE = ["p1_went_first", "p1_active_has_status", "p2_active_has_status"]
+MIN_CLUSTER_GAMES = 15  # clusters with fewer validation games are "too small to trust"
 
 PCA_VARIANCE_TARGET = 0.90  # "keep enough components to hold 90% of the variation"
 
@@ -362,6 +377,115 @@ def plot_pca_panels(panels, path):
     plt.close(fig)
 
 
+# Clustering (Lecture 15). Groups similar games so we can see WHERE models go wrong.
+# It is never a model and never a model input.
+def fit_kmeans(train_scaled, k):
+    # k-means with 10 different random starts, keeping the best; fixed seed so results repeat
+    return KMeans(n_clusters=k, n_init=10, random_state=SEED).fit(train_scaled)
+
+
+def elbow_values(train_scaled, ks=ELBOW_KS):
+    # k-means objective (total squared distance from each game to its cluster center) for each k
+    return [fit_kmeans(train_scaled, k).inertia_ for k in ks]
+
+
+def suggest_k(ks, inertias):
+    # the "bend" of the elbow: the k where the drop in the objective slows down the most
+    # (largest second difference). Only a suggestion; look at the plot and override if needed.
+    drops = -np.diff(inertias)  # improvement from adding each extra cluster
+    slowdowns = drops[:-1] - drops[1:]  # how much smaller the next improvement is
+    return list(ks)[int(np.argmax(slowdowns)) + 1]
+
+
+def plot_elbow(turn, ks, inertias, chosen_k, path):
+    # line plot of the objective against k, with the chosen k marked
+    fig, ax = plt.subplots(figsize=(6, 4))
+    ax.plot(list(ks), inertias, marker="o")
+    ax.axvline(chosen_k, color="gray", linestyle="--", label=f"chosen k = {chosen_k}")
+    ax.set_title(f"Elbow method, turn {turn} (training games)")
+    ax.set_xlabel("Number of clusters k")
+    ax.set_ylabel("Total squared distance to cluster centers")
+    ax.set_xticks(list(ks))
+    ax.legend()
+    fig.tight_layout()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+
+
+def pick_k(turn, suggested, k=None):
+    # the --k option wins, then CLUSTER_K (one number or one per turn), then the elbow suggestion
+    if k is not None:
+        return k
+    if isinstance(CLUSTER_K, dict):
+        return CLUSTER_K.get(turn, suggested)
+    return CLUSTER_K or suggested
+
+
+def cluster_analysis(states, splits, turns=CLUSTER_TURNS, k=None):
+    # for each turn: group train games with k-means, put each validation game in its nearest group,
+    # then score every model separately on each group of validation games
+    merged = states.merge(splits, on="game_id", validate="many_to_one")
+    accuracy_rows, profile_rows = [], []
+    for turn in turns:
+        at_turn = merged[merged["turn"] == turn]
+        train = at_turn[at_turn["split"] == "train"]
+        val = at_turn[at_turn["split"] == "validation"]
+        if train["p1_wins"].nunique() < 2 or len(val) == 0:
+            print(f"Turn {turn}: not enough data, skipped")
+            continue
+
+        # features only (never the winner); scaler learned on train rows so distances are fair
+        features = [col for col in full_features(train) if col not in CLUSTER_EXCLUDE]
+        scaler = StandardScaler().fit(train[features])
+        train_scaled = scaler.transform(train[features])
+        val_scaled = scaler.transform(val[features])
+
+        # elbow: try k = 1..8 on train rows and suggest where the curve bends
+        inertias = elbow_values(train_scaled)
+        suggested = suggest_k(ELBOW_KS, inertias)
+        chosen = pick_k(turn, suggested, k)
+        plot_elbow(turn, ELBOW_KS, inertias, chosen, FIGURE_DIR / f"elbow_turn{turn}.png")
+        print(f"Turn {turn}: elbow values " + ", ".join(f"k={kk}: {v:.0f}" for kk, v in zip(ELBOW_KS, inertias)))
+        print(f"  suggested k = {suggested}, using k = {chosen}")
+
+        # final clusters: learned on train games, validation games assigned to the nearest center
+        kmeans = fit_kmeans(train_scaled, chosen)
+        val_cluster = kmeans.predict(val_scaled)
+        train_counts = np.bincount(kmeans.labels_, minlength=chosen)
+
+        # model predictions come from the same function as the results table (no other training)
+        predictions = validation_predictions(train, val)
+        y_val = val["p1_wins"].to_numpy()
+
+        for c in range(chosen):
+            mine = val_cluster == c
+            n = int(mine.sum())
+            row = {
+                "turn": turn,
+                "cluster": c,
+                "n": n,
+                "train_games": int(train_counts[c]),
+                "p1_win_pct": 100 * y_val[mine].mean() if n else float("nan"),
+                "too_small": n < MIN_CLUSTER_GAMES,
+            }
+            for model_name, y_pred in predictions.items():
+                if n:
+                    m = classification_metrics(y_val[mine], np.asarray(y_pred)[mine])
+                    row[f"{model_name} accuracy"] = m["accuracy"]
+                    row[f"{model_name} macro_f1"] = m["macro_f1"]
+                else:
+                    row[f"{model_name} accuracy"] = row[f"{model_name} macro_f1"] = float("nan")
+            accuracy_rows.append(row)
+
+            # plain description: average of each feature in this cluster, in the ORIGINAL units
+            profile = {"turn": turn, "cluster": c, "n": n, "too_small": n < MIN_CLUSTER_GAMES}
+            profile.update(val.loc[mine, full_features(val)].mean().round(2).to_dict())
+            profile_rows.append(profile)
+
+    return pd.DataFrame(accuracy_rows), pd.DataFrame(profile_rows)
+
+
 # metrics
 def confusion_counts(y_true, y_pred, positive=1):
     # counts of TP, FP, FN, TN, given a positive = p1 win
@@ -490,6 +614,30 @@ def run_pca(turns=None):
     print("\nSaved outputs/figures/pca_by_turn.png and outputs/pca_variance.csv")
 
 
+def run_clusters(turns=None, k=None):
+    # command line wrapper: run the cluster analysis and save both tables
+    states, splits = load_and_check()
+    turns = turns or CLUSTER_TURNS
+    print(f"Clusters at turns {turns} (fit on train games, scored on VALIDATION games)\n")
+    accuracy, profiles = cluster_analysis(states, splits, turns, k)
+    accuracy.to_csv(OUTPUT_DIR / "cluster_accuracy.csv", index=False)
+    profiles.to_csv(OUTPUT_DIR / "cluster_profiles.csv", index=False)
+
+    with pd.option_context("display.width", 250, "display.max_columns", None,
+                           "display.float_format", "{:.3f}".format):
+        print("\nValidation accuracy per cluster:")
+        keep = ["turn", "cluster", "n", "train_games", "p1_win_pct", "too_small"]
+        print(accuracy[keep + [c for c in accuracy.columns if c.endswith("accuracy")]].to_string(index=False))
+        print("\nCluster profiles (average of each feature, original units):")
+        print(profiles.to_string(index=False))
+    small = accuracy[accuracy["too_small"]]
+    if len(small):
+        print("\nToo small to trust (fewer than "
+              f"{MIN_CLUSTER_GAMES} validation games): "
+              + ", ".join(f"turn {r.turn} cluster {r.cluster} (n={r.n})" for r in small.itertuples()))
+    print("\nSaved outputs/cluster_accuracy.csv, outputs/cluster_profiles.csv, outputs/figures/elbow_turn*.png")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Evaluation for the Pokémon TCG winner-prediction project.")
     sub = parser.add_subparsers(dest="command")
@@ -497,12 +645,17 @@ def main():
     results.add_argument("--turns", type=int, nargs="+", help="checkpoint turns, e.g. --turns 2 4 6 8 10")
     pca = sub.add_parser("pca", help="draw PCA pictures (evaluation only, not a model)")
     pca.add_argument("--turns", type=int, nargs="+", help="turns to draw, e.g. --turns 2 8")
+    clusters = sub.add_parser("clusters", help="per-cluster error analysis (evaluation only, not a model)")
+    clusters.add_argument("--turns", type=int, nargs="+", help="turns to analyze, default 6 8 10")
+    clusters.add_argument("--k", type=int, help="number of clusters for every turn (default: elbow suggestion)")
     args = parser.parse_args()
 
     if args.command == "results":
         run_results(args.turns)
     elif args.command == "pca":
         run_pca(args.turns)
+    elif args.command == "clusters":
+        run_clusters(args.turns, args.k)
     else:
         run_summary()
 
