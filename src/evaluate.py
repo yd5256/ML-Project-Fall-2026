@@ -1,35 +1,44 @@
 """
 evaluate.py — evaluation code for the Pokémon TCG winner-prediction project.
-Owner: Jason
+Jason
 
 What is in here:
   1. Game-level train/validation/test split (70/15/15) and checks on the data and split
   2. Classification metrics: confusion matrix, accuracy, precision, recall, F1
   3. Data summary (game lengths, how many games reach each turn) and checkpoint choice
   4. Results table: every model scored on the VALIDATION split at each checkpoint turn
+  5. PCA pictures: how mixed or separated the two winners look at each checkpoint turn
 
 Run from the repo root:
   python3 src/evaluate.py                     check data + split, print summaries
   python3 src/evaluate.py results             build and save the results tables
   python3 src/evaluate.py results --turns 4 8 use your own checkpoint turns
+  python3 src/evaluate.py pca                 draw the PCA pictures (also accepts --turns)
 """
 
 import argparse
 import sys
 from pathlib import Path
 
+import matplotlib
+matplotlib.use("Agg")  # draw straight to image files, no pop-up window
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from sklearn.decomposition import PCA
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
 
 REPO_ROOT = Path(__file__).resolve().parent.parent  # so paths work from any directory
 sys.path.insert(0, str(REPO_ROOT / "src"))  # so "import models" works from any directory
-import models  # Dominic's models: prize_baseline, train_logistic, train_tree
+import models  # Dominic's models: prize baseline, logistic regression, tree, neural network
 
 # Real data (from Yavuz's preprocess.py) and the shared split file (do NOT regenerate it)
 STATES_PATH = str(REPO_ROOT / "data/processed/game_states.csv")
 SPLITS_PATH = str(REPO_ROOT / "data/processed/game_splits.csv")
 
 OUTPUT_DIR = REPO_ROOT / "outputs"
+FIGURE_DIR = OUTPUT_DIR / "figures"
 
 SPLIT_RATIOS = {"train": 0.70, "validation": 0.15, "test": 0.15}
 SPLIT_NAMES = ["train", "validation", "test"]
@@ -43,6 +52,8 @@ CHECKPOINT_TURNS = None
 PRIZE_FEATURES = ["p1_prizes_remaining", "p2_prizes_remaining"]
 NOT_FEATURES = ["game_id", "source_date", "turn", "p1_wins", "split"]  # ids, label, split name
 TREE_DEPTH = 3  # models.main() calls train_tree() with its default depth, which is 3
+
+PCA_VARIANCE_TARGET = 0.90  # "keep enough components to hold 90% of the variation"
 
 
 # game splits
@@ -198,20 +209,24 @@ def validation_predictions(train, val):
 
     prize_lr = models.train_logistic(train[PRIZE_FEATURES], y_train)
     full_lr = models.train_logistic(train[features], y_train)
+    l1_lr = models.train_l1_logistic(train[features], y_train)
     tree = models.train_tree(train[features], y_train, max_depth=TREE_DEPTH)
+    # the network's scaler: holds out part of the TRAINING rows to decide when to stop
+    network, scaler, _ = models.train_neural_network(train[features], y_train)
 
     return {
         "Majority": np.full(len(val), majority_class(y_train)),
         "Prize baseline": models.prize_baseline(val["p1_prizes_remaining"], val["p2_prizes_remaining"]),
         "Prize-only LR": prize_lr.predict(val[PRIZE_FEATURES]),
         "Full LR": full_lr.predict(val[features]),
+        "L1 LR": l1_lr.predict(val[features]),
         f"Tree (depth {TREE_DEPTH})": tree.predict(val[features]),
+        "Neural net": models.predict_neural_network(network, scaler, val[features]),
     }
 
 
 def build_results_table(states, splits, turns):
-    # for each checkpoint turn: train on train games, score on validation games
-    # (the test split is never used here - it is saved for the final report)
+    # train on train games, score on validation games per checkpoint
     merged = states.merge(splits, on="game_id", validate="many_to_one")
     rows = []
     for turn in turns:
@@ -222,8 +237,12 @@ def build_results_table(states, splits, turns):
             print(f"Turn {turn}: not enough data, skipped")
             continue
 
+        # games where one player is ahead on prize cards
+        not_tied = (val["p1_prizes_remaining"] != val["p2_prizes_remaining"]).to_numpy()
+
         for model_name, y_pred in validation_predictions(train, val).items():
             m = classification_metrics(val["p1_wins"], y_pred)
+            untied = classification_metrics(val["p1_wins"][not_tied], np.asarray(y_pred)[not_tied])
             rows.append({
                 "turn": turn,
                 "model": model_name,
@@ -233,6 +252,8 @@ def build_results_table(states, splits, turns):
                 "recall": m["recall"],
                 "f1": m["f1"],
                 "macro_f1": m["macro_f1"],
+                "n_not_tied": untied["n"],
+                "accuracy_not_tied": untied["accuracy"],  # blank if every game is tied
             })
 
     long_table = pd.DataFrame(rows)
@@ -256,6 +277,89 @@ def to_markdown(df, digits=3):
     divider = "|" + "|".join("---" for _ in df.columns) + "|"
     body = ["| " + " | ".join(fmt(v) for v in row) + " |" for row in df.itertuples(index=False)]
     return "\n".join([header, divider] + body)
+
+
+# PCA pictures for evaluation
+def fit_pca(train_features):
+    # puts every feature on the same scale and finds the directions with most variation
+    # learned from training rowse
+    pipeline = Pipeline([("scale", StandardScaler()), ("pca", PCA(random_state=SEED))])
+    return pipeline.fit(train_features)
+
+
+def components_needed(variance_shares, target=PCA_VARIANCE_TARGET):
+    return int(np.argmax(np.cumsum(variance_shares) >= target)) + 1
+
+
+def top_weights(weights, feature_names, count=5):
+    # biggest weight, either sign
+    order = np.argsort(-np.abs(weights))[:count]
+    return [(feature_names[i], float(weights[i])) for i in order]
+
+
+def pca_pictures(states, splits, turns):
+    # per checkpoint turn: learn PCA on train games, draw validation games
+    # in 2-D, colored by who actually won (winner used for color only)
+    merged = states.merge(splits, on="game_id", validate="many_to_one")
+    panels, rows = [], []
+    for turn in turns:
+        at_turn = merged[merged["turn"] == turn]
+        train = at_turn[at_turn["split"] == "train"]
+        val = at_turn[at_turn["split"] == "validation"]
+        if len(train) < 2 or len(val) == 0:
+            print(f"Turn {turn}: not enough data, skipped")
+            continue
+
+        features = full_features(train)
+        pipeline = fit_pca(train[features])
+        pca = pipeline.named_steps["pca"]
+        shares = pca.explained_variance_ratio_  # share of the training variation per component
+        points = pipeline.transform(val[features])[:, :2]  # each game's position on components 1 and 2
+
+        panels.append((turn, points, val["p1_wins"].to_numpy(), shares[:2].sum()))
+        rows.append({
+            "turn": turn,
+            "component_1": shares[0],
+            "component_2": shares[1],
+            "total_2_components": shares[:2].sum(),
+            "components_for_90pct": components_needed(shares),
+            "features": len(features),
+        })
+
+        print(f"Turn {turn}: components 1+2 keep {100 * shares[:2].sum():.1f}% of the variation; "
+              f"{components_needed(shares)} of {len(features)} components keep 90%")
+        print("  heaviest features in component 1:")
+        for name, weight in top_weights(pca.components_[0], features):
+            print(f"    {name:24s} {weight:+.3f}")
+
+    if not panels:
+        raise ValueError("No turn had enough data for PCA.")
+    plot_pca_panels(panels, FIGURE_DIR / "pca_by_turn.png")
+    return pd.DataFrame(rows)
+
+
+def plot_pca_panels(panels, path):
+    # one scatter plot per turn
+    columns = min(3, len(panels))
+    n_rows = int(np.ceil(len(panels) / columns))
+    fig, axes = plt.subplots(n_rows, columns, figsize=(5 * columns, 4.5 * n_rows),
+                             sharex=True, sharey=True, squeeze=False)
+    for ax, (turn, points, winners, kept) in zip(axes.flat, panels):
+        for label, name, color in ((1, "Player 1 won", "tab:blue"), (0, "Player 2 won", "tab:orange")):
+            mine = winners == label
+            ax.scatter(points[mine, 0], points[mine, 1], s=18, alpha=0.65, color=color, label=name)
+        ax.set_title(f"Turn {turn}: {len(winners)} validation games\n"
+                     f"2 components keep {100 * kept:.1f}% of variation")
+        ax.set_xlabel("Component 1")
+        ax.set_ylabel("Component 2")
+        ax.tick_params(labelbottom=True, labelleft=True)
+        ax.legend(loc="upper right", fontsize=8)
+    for ax in list(axes.flat)[len(panels):]:
+        ax.axis("off")
+    fig.tight_layout()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
 
 
 # metrics
@@ -362,7 +466,9 @@ def run_results(turns=None):
     full_md = to_markdown(long_table)
     with open(OUTPUT_DIR / "results.md", "w") as f:
         f.write("## Validation accuracy by turn\n\n" + accuracy_md + "\n\n")
-        f.write("## Validation metrics (positive class = Player 1 wins)\n\n" + full_md + "\n")
+        f.write("## Validation metrics (positive class = Player 1 wins)\n\n" + full_md + "\n\n")
+        f.write("The prize baseline predicts Player 1 whenever prize cards are tied. "
+                "`n_not_tied` and `accuracy_not_tied` cover only games where one player is ahead on prizes.\n")
 
     with pd.option_context("display.width", 200, "display.float_format", "{:.3f}".format):
         print("Validation accuracy:")
@@ -372,15 +478,31 @@ def run_results(turns=None):
     print("\nSaved outputs/results_accuracy.csv, outputs/results_full_metrics.csv, outputs/results.md")
 
 
+def run_pca(turns=None):
+    # command line wrapper
+    states, splits = load_and_check()
+    if turns is None:
+        turns = CHECKPOINT_TURNS or suggest_checkpoints(choose_checkpoints(states))
+    print(f"PCA at turns {turns} (fit on train games, drawn for VALIDATION games)\n")
+    table = pca_pictures(states, splits, turns)
+    table.to_csv(OUTPUT_DIR / "pca_variance.csv", index=False)
+    print("\n" + table.round(3).to_string(index=False))
+    print("\nSaved outputs/figures/pca_by_turn.png and outputs/pca_variance.csv")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Evaluation for the Pokémon TCG winner-prediction project.")
     sub = parser.add_subparsers(dest="command")
     results = sub.add_parser("results", help="build and save the validation results tables")
     results.add_argument("--turns", type=int, nargs="+", help="checkpoint turns, e.g. --turns 2 4 6 8 10")
+    pca = sub.add_parser("pca", help="draw PCA pictures (evaluation only, not a model)")
+    pca.add_argument("--turns", type=int, nargs="+", help="turns to draw, e.g. --turns 2 8")
     args = parser.parse_args()
 
     if args.command == "results":
         run_results(args.turns)
+    elif args.command == "pca":
+        run_pca(args.turns)
     else:
         run_summary()
 
