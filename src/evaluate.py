@@ -10,12 +10,19 @@ What is in here:
   5. PCA pictures: how mixed or separated the two winners look at each checkpoint turn
   6. Clustering: group validation games into similar types and check model accuracy per group
 
+Two datasets (pick with --dataset; the default is the 4,992-game expanded set):
+  expanded  data/processed/game_states_expanded.csv  -> results saved in outputs/expanded/
+  original  data/processed/game_states.csv (999)     -> results saved in outputs/
+Both use the same 17 game-state features.
+
 Run from the repo root:
   python3 src/evaluate.py                     check data + split, print summaries
   python3 src/evaluate.py results             build and save the results tables
   python3 src/evaluate.py results --turns 4 8 use your own checkpoint turns
   python3 src/evaluate.py pca                 draw the PCA pictures (also accepts --turns)
   python3 src/evaluate.py clusters            per-cluster accuracy (also accepts --turns and --k)
+  add --dataset original to any command to use the 999-game data, e.g.
+  python3 src/evaluate.py results --dataset original
 """
 
 import argparse
@@ -36,12 +43,24 @@ REPO_ROOT = Path(__file__).resolve().parent.parent  # so paths work from any dir
 sys.path.insert(0, str(REPO_ROOT / "src"))  # so "import models" works from any directory
 import models  # Dominic's models: prize baseline, logistic regression, tree, neural network
 
-# Real data (from Yavuz's preprocess.py) and the shared split file (do NOT regenerate it)
-STATES_PATH = str(REPO_ROOT / "data/processed/game_states.csv")
-SPLITS_PATH = str(REPO_ROOT / "data/processed/game_splits.csv")
+# The two datasets and their shared split files (do NOT regenerate the split files).
+# Each dataset saves its results in its own folder, so one never overwrites the other.
+DATASETS = {
+    "expanded": {  # 4,992 games, Dominic's expanded set (merged Dec 7)
+        "states": REPO_ROOT / "data/processed/game_states_expanded.csv",
+        "splits": REPO_ROOT / "data/processed/game_splits_expanded.csv",
+        "outputs": REPO_ROOT / "outputs/expanded",
+    },
+    "original": {  # 999 games, Yavuz's original set
+        "states": REPO_ROOT / "data/processed/game_states.csv",
+        "splits": REPO_ROOT / "data/processed/game_splits.csv",
+        "outputs": REPO_ROOT / "outputs",
+    },
+}
+DEFAULT_DATASET = "expanded"
 
-OUTPUT_DIR = REPO_ROOT / "outputs"
-FIGURE_DIR = OUTPUT_DIR / "figures"
+# set by use_dataset() below; these start on the default dataset
+STATES_PATH = SPLITS_PATH = OUTPUT_DIR = FIGURE_DIR = None
 
 SPLIT_RATIOS = {"train": 0.70, "validation": 0.15, "test": 0.15}
 SPLIT_NAMES = ["train", "validation", "test"]
@@ -49,11 +68,26 @@ SEED = 42  # fixed so everyone gets the same split every time
 
 # Checkpoint turns for the results table. None = use choose_checkpoints() suggestion.
 # To override, hard-code a list here, e.g. CHECKPOINT_TURNS = [2, 4, 6, 8, 10]
-CHECKPOINT_TURNS = None
+# Fixed at 2-10 for both datasets: the 80% rule picks these on the original data, and on the
+# expanded data turn 10 is reached by 79.99% of games (3,993 of 4,992), so we keep it.
+# Also the turns Dominic's final test uses.
+CHECKPOINT_TURNS = [2, 4, 6, 8, 10]
 
-# Feature lists: copied from models.main() so we use exactly the same features as Dominic
+# Feature lists: the 17 game-state features of the original data contract, in the same order.
+# The expanded data has extra Pokemon columns (card ids, attack damage, ...); we leave those out
+# so both datasets are scored on exactly the same features (as Dominic's "B_original_17").
 PRIZE_FEATURES = ["p1_prizes_remaining", "p2_prizes_remaining"]
-NOT_FEATURES = ["game_id", "source_date", "turn", "p1_wins", "split"]  # ids, label, split name
+FEATURES = [
+    "p1_went_first",
+    "p1_prizes_remaining", "p2_prizes_remaining",
+    "p1_hand_size", "p2_hand_size",
+    "p1_deck_size", "p2_deck_size",
+    "p1_pokemon_in_play", "p2_pokemon_in_play",
+    "p1_active_hp", "p2_active_hp",
+    "p1_total_hp", "p2_total_hp",
+    "p1_total_energy", "p2_total_energy",
+    "p1_active_has_status", "p2_active_has_status",
+]
 TREE_DEPTH = 3  # models.main() calls train_tree() with its default depth, which is 3
 
 # Clustering settings
@@ -92,11 +126,12 @@ def make_game_split(states, ratios=SPLIT_RATIOS, seed=SEED):
 
 def check_states(states):
     # error checking incoming data for usability
-    required = {"game_id", "turn", "p1_wins", "p1_prizes_remaining", "p2_prizes_remaining"}
-    missing = required - set(states.columns)
+    required = ["game_id", "turn", "p1_wins"] + FEATURES
+    missing = set(required) - set(states.columns)
     if missing:
         raise ValueError(f"Missing columns: {sorted(missing)}")
-    if states.isna().any().any():
+    # only the columns we use must be complete (extra expanded columns may have blanks)
+    if states[required].isna().any().any():
         raise ValueError("Game states contain NaN values.")
     if states.duplicated(["game_id", "turn"]).any():
         raise ValueError("Duplicate (game_id, turn) rows.")
@@ -213,8 +248,8 @@ def majority_class(y_train):
 
 
 def full_features(df):
-    # every column except ids, the label and the split name (same rule as models.main())
-    return [col for col in df.columns if col not in NOT_FEATURES]
+    # the 17 game-state features (never ids, the label, or the split name)
+    return [col for col in FEATURES if col in df.columns]
 
 
 def validation_predictions(train, val):
@@ -539,6 +574,21 @@ def classification_metrics(y_true, y_pred, positive=1):
 
 
 # command line
+def use_dataset(name):
+    # point every path at the chosen dataset (its data, split file, and output folder)
+    global STATES_PATH, SPLITS_PATH, OUTPUT_DIR, FIGURE_DIR
+    STATES_PATH = DATASETS[name]["states"]
+    SPLITS_PATH = DATASETS[name]["splits"]
+    OUTPUT_DIR = DATASETS[name]["outputs"]
+    FIGURE_DIR = OUTPUT_DIR / "figures"
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def shown(path):
+    # path relative to the repo root, for printing
+    return str(Path(path).relative_to(REPO_ROOT))
+
+
 def load_and_check():
     # load the real data and the EXISTING split file, and stop if anything looks wrong
     states = pd.read_csv(STATES_PATH)
@@ -550,6 +600,7 @@ def load_and_check():
 
 def run_summary():
     states, splits = load_and_check()
+    print(f"Data: {shown(STATES_PATH)}")
     print("Data and split checks passed.\n")
     print("Split summary:")
     print(summarize_split(states, splits), "\n")
@@ -563,9 +614,8 @@ def run_summary():
           f"mean {summary['length_mean']:.1f}, max {summary['length_max']}\n")
 
     # the full turn-by-turn table is long (one very long game), so save it and print the start
-    OUTPUT_DIR.mkdir(exist_ok=True)
     coverage.to_csv(OUTPUT_DIR / "turn_coverage.csv", index=False)
-    print("Games reaching each turn (first 20 turns; full table in outputs/turn_coverage.csv):")
+    print(f"Games reaching each turn (first 20 turns; full table in {shown(OUTPUT_DIR / 'turn_coverage.csv')}):")
     print(coverage.head(20).to_string(index=False), "\n")
 
     candidates = choose_checkpoints(states)
@@ -578,11 +628,11 @@ def run_results(turns=None):
     states, splits = load_and_check()
     if turns is None:
         turns = CHECKPOINT_TURNS or suggest_checkpoints(choose_checkpoints(states))
+    print(f"Data: {shown(STATES_PATH)}")
     print(f"Checkpoint turns: {turns}  (all scores on the VALIDATION split)\n")
 
     accuracy_table, long_table = build_results_table(states, splits, turns)
 
-    OUTPUT_DIR.mkdir(exist_ok=True)
     accuracy_table.to_csv(OUTPUT_DIR / "results_accuracy.csv")
     long_table.to_csv(OUTPUT_DIR / "results_full_metrics.csv", index=False)
 
@@ -599,7 +649,7 @@ def run_results(turns=None):
         print(accuracy_table, "\n")
         print("All validation metrics:")
         print(long_table.to_string(index=False))
-    print("\nSaved outputs/results_accuracy.csv, outputs/results_full_metrics.csv, outputs/results.md")
+    print(f"\nSaved results_accuracy.csv, results_full_metrics.csv, results.md in {shown(OUTPUT_DIR)}/")
 
 
 def run_pca(turns=None):
@@ -607,17 +657,19 @@ def run_pca(turns=None):
     states, splits = load_and_check()
     if turns is None:
         turns = CHECKPOINT_TURNS or suggest_checkpoints(choose_checkpoints(states))
+    print(f"Data: {shown(STATES_PATH)}")
     print(f"PCA at turns {turns} (fit on train games, drawn for VALIDATION games)\n")
     table = pca_pictures(states, splits, turns)
     table.to_csv(OUTPUT_DIR / "pca_variance.csv", index=False)
     print("\n" + table.round(3).to_string(index=False))
-    print("\nSaved outputs/figures/pca_by_turn.png and outputs/pca_variance.csv")
+    print(f"\nSaved {shown(FIGURE_DIR / 'pca_by_turn.png')} and {shown(OUTPUT_DIR / 'pca_variance.csv')}")
 
 
 def run_clusters(turns=None, k=None):
     # command line wrapper: run the cluster analysis and save both tables
     states, splits = load_and_check()
     turns = turns or CLUSTER_TURNS
+    print(f"Data: {shown(STATES_PATH)}")
     print(f"Clusters at turns {turns} (fit on train games, scored on VALIDATION games)\n")
     accuracy, profiles = cluster_analysis(states, splits, turns, k)
     accuracy.to_csv(OUTPUT_DIR / "cluster_accuracy.csv", index=False)
@@ -635,11 +687,14 @@ def run_clusters(turns=None, k=None):
         print("\nToo small to trust (fewer than "
               f"{MIN_CLUSTER_GAMES} validation games): "
               + ", ".join(f"turn {r.turn} cluster {r.cluster} (n={r.n})" for r in small.itertuples()))
-    print("\nSaved outputs/cluster_accuracy.csv, outputs/cluster_profiles.csv, outputs/figures/elbow_turn*.png")
+    print(f"\nSaved cluster_accuracy.csv, cluster_profiles.csv, figures/elbow_turn*.png in {shown(OUTPUT_DIR)}/")
 
 
 def main():
     parser = argparse.ArgumentParser(description="Evaluation for the Pokémon TCG winner-prediction project.")
+    datasets = list(DATASETS)
+    parser.add_argument("--dataset", choices=datasets, default=DEFAULT_DATASET,
+                        help=f"which data to use (default {DEFAULT_DATASET})")
     sub = parser.add_subparsers(dest="command")
     results = sub.add_parser("results", help="build and save the validation results tables")
     results.add_argument("--turns", type=int, nargs="+", help="checkpoint turns, e.g. --turns 2 4 6 8 10")
@@ -648,7 +703,12 @@ def main():
     clusters = sub.add_parser("clusters", help="per-cluster error analysis (evaluation only, not a model)")
     clusters.add_argument("--turns", type=int, nargs="+", help="turns to analyze, default 6 8 10")
     clusters.add_argument("--k", type=int, help="number of clusters for every turn (default: elbow suggestion)")
+    # let --dataset also be written after the command, e.g. "results --dataset original"
+    for command in (results, pca, clusters):
+        command.add_argument("--dataset", choices=datasets, default=argparse.SUPPRESS,
+                             help=f"which data to use (default {DEFAULT_DATASET})")
     args = parser.parse_args()
+    use_dataset(args.dataset)
 
     if args.command == "results":
         run_results(args.turns)
@@ -659,6 +719,8 @@ def main():
     else:
         run_summary()
 
+
+use_dataset(DEFAULT_DATASET)  # so the functions also work when evaluate.py is imported
 
 if __name__ == "__main__":
     main()
