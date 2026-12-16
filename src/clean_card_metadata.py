@@ -3,11 +3,11 @@
 Run from the repository root:
     python3 src/clean_card_metadata.py
 
-Keeps the raw cards.csv untouched. Writes:
+Writes:
     data/processed/card_features_clean.csv
     data/processed/card_damage_review.csv
 
-Damage feature: greatest recognized fixed BASE damage for a single target,
+Damage feature: largest fixed base damage for a single target,
 not the maximum possible/usable attack damage. Variable attacks are excluded.
 """
 
@@ -21,8 +21,8 @@ INPUT_PATH = Path("data/raw/card_metadata/cards.csv")
 OUTPUT_PATH = Path("data/processed/card_features_clean.csv")
 REVIEW_PATH = Path("data/processed/card_damage_review.csv")
 
-# Recognize only a clear fixed amount dealt to Pokémon. This intentionally
-# does NOT parse conditional damage, damage counters, or "N more damage".
+# Matches a fixed amount of damage to Pokémon. Skips conditional damage,
+# damage counters, and "N more damage".
 EFFECT_DAMAGE_PATTERN = re.compile(
     r"\bthis attack does\s+(\d+)\s+damage\s+to\s+"
     r"(?:\d+|each|the)\b",

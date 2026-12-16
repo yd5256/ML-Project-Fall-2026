@@ -4,8 +4,7 @@ Start with all 17 original + 8 Pokémon features (Experiment C), then
 remove one Pokémon feature group at a time. Include removing all Pokémon
 features as a reference to Experiment B.
 
-Uses the same game-level training/validation split as models_expanded.py.
-Does not evaluate the test set or overwrite existing experiment outputs.
+Uses the same train/validation split as models_expanded.py.
 
 Run from the repository root:
     python3 src/pokemon_feature_ablation.py
@@ -156,7 +155,6 @@ def main():
         ).round(2).to_string()
     )
     print(f"\nSaved to: {OUTPUT_PATH}")
-    print("The test set has NOT been evaluated.")
 
 
 if __name__ == "__main__":

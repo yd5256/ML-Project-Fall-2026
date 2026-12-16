@@ -9,7 +9,7 @@ Run from project root:
 Writes:
     results/expanded/combat_feature_ablation.csv
 
-Only train/validation games are used. The test set remains untouched.
+Uses train and validation games only.
 """
 
 from pathlib import Path
@@ -34,7 +34,7 @@ REMOVED_GROUPS = {
         "p1_active_printed_attack_cost_met",
         "p2_active_printed_attack_cost_met",
     ],
-    "all_combat": list(COMBAT_FEATURES),  # Comparison against Experiment C.
+    "all_combat": list(COMBAT_FEATURES),  # Same as Experiment C.
 }
 
 
@@ -103,7 +103,6 @@ def main():
     print("Negative = accuracy improved after removing that group.")
     print(table.round(2).to_string())
     print(f"\nSaved to: {OUTPUT_PATH}")
-    print("The test set has NOT been evaluated.")
 
 
 if __name__ == "__main__":

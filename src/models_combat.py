@@ -4,8 +4,7 @@ Experiment B: 17 original game-state features.
 Experiment C: 17 original + 8 Pokemon metadata features.
 Experiment D: 17 original + 8 Pokemon metadata + 6 combat features.
 
-Uses the existing expanded game-level splits (train/validation only).
-Keeps the test set untouched, and does not overwrite earlier model results.
+Uses the expanded game-level split (train and validation only).
 
 Run from repository root:
     python3 src/models_combat.py
@@ -91,7 +90,7 @@ def load_combat_data():
 
 
 def evaluate_feature_set(train, validation, features):
-    # Fit preprocessing only on TRAINING examples; never on validation/test.
+    # Fit the imputer on training data only.
     imputer = SimpleImputer(strategy="median", add_indicator=True)
     X_train = imputer.fit_transform(train[features])
     X_val = imputer.transform(validation[features])
@@ -163,7 +162,6 @@ def main():
     print("\nValidation accuracy: B vs C vs D (D-C in percentage points)")
     print(table.round(3).to_string())
     print(f"\nSaved to: {OUTPUT_PATH}")
-    print("The test set has NOT been evaluated.")
 
 
 if __name__ == "__main__":

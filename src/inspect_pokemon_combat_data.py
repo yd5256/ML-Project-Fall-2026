@@ -3,7 +3,7 @@
 Run from repository root:
     python3 src/inspect_pokemon_combat_data.py
 
-Read-only. Inspects up to 8 replays per day; does NOT modify datasets.
+Read-only; checks up to 8 replays per day.
 """
 
 import csv
