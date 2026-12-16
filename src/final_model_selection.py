@@ -23,6 +23,7 @@ from sklearn.metrics import (
 )
 
 from models import (
+    prize_baseline,
     predict_neural_network,
     train_l1_logistic,
     train_neural_network,
@@ -186,13 +187,45 @@ def main():
         ):
             raise ValueError("Saved validation selection changed. Do not access test.")
 
+    # Exclude games that appeared in the original dataset.
+    original_splits = pd.read_csv(
+        "data/processed/game_splits.csv"
+    )
+    original_ids = set(original_splits["game_id"])
+
+    test_df = df[df["split"] == "test"].copy()
+
+    overlap = test_df["game_id"].isin(original_ids)
+    clean_test_df = test_df.loc[~overlap].copy()
+
+    print(f"\nOriginal test games: {test_df['game_id'].nunique()}")
+    print(f"Excluded games: {test_df.loc[overlap, 'game_id'].nunique()}")
+    print(f"Clean test games: {clean_test_df['game_id'].nunique()}")
+
+    assert set(clean_test_df["game_id"]).isdisjoint(original_ids)
+
     test_rows = []
     for turn, (features, model_name, fitted) in trained_models.items():
-        test = df[(df["turn"] == turn) & (df["split"] == "test")]
+        test = clean_test_df[clean_test_df["turn"] == turn]
         if test.empty or not test["game_id"].is_unique:
             raise ValueError(f"Invalid test examples at turn {turn}")
         predictions = predict_one(test, features, model_name, fitted)
         metrics = score(test, predictions)
+
+        baseline_predictions = prize_baseline(
+            test["p1_prizes_remaining"],
+            test["p2_prizes_remaining"],
+        )
+
+        baseline_accuracy = accuracy_score(
+            test["p1_wins"], baseline_predictions
+        )
+
+        metrics["prize_baseline_accuracy"] = baseline_accuracy
+        metrics["improvement_pp"] = (
+            metrics["accuracy"] - baseline_accuracy
+        ) * 100
+        
         test_rows.append({
             "turn": turn,
             "feature_set": FINAL_CHOICES[turn][0],
