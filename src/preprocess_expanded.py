@@ -109,7 +109,7 @@ def get_player_features(player, card_lookup):
         active_pokemon_id = 0
         active_max_hp = 0
 
-    # Unknown card IDs are missing metadata, NOT zero-valued metadata.
+    # Unknown card IDs get missing metadata rather than zeros.
     card = card_lookup.get(active_pokemon_id)
 
     total_hp = sum(pokemon.get("hp", 0) for pokemon in pokemon_in_play)

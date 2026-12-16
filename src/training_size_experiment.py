@@ -1,7 +1,7 @@
 """
 training_size_experiment.py — Does more training data improve winner prediction?
 
-Uses the ORIGINAL 17 features, one shared validation set, and nested,
+Uses the original 17 features, one shared validation set, and nested,
 stratified subsets of the 3,494 expanded-dataset training games.
 
 Run from repository root:
@@ -9,8 +9,6 @@ Run from repository root:
 
 Output:
     results/expanded/training_size_validation.csv
-
-The test set is NEVER used.
 """
 
 from pathlib import Path
@@ -103,8 +101,7 @@ def main():
             if train.empty or train["p1_wins"].nunique() != 2:
                 raise ValueError(f"Not enough training data for turn={turn}, size={size}.")
 
-            # Match Experiment B's processing: use original features only.
-            # Fit the imputer on this training subset, never validation.
+            # Same setup as Experiment B; imputer fit on this training subset.
             imputer = SimpleImputer(strategy="median")
             X_train = imputer.fit_transform(train[original_features])
             X_val = imputer.transform(validation[original_features])
@@ -154,7 +151,6 @@ def main():
     )
     print(comparison.round(3).to_string())
     print(f"\nSaved to: {OUTPUT_PATH}")
-    print("The test set has NOT been evaluated.")
 
 
 if __name__ == "__main__":

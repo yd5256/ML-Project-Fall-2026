@@ -1,4 +1,4 @@
-"""Add conservative combat features without modifying existing datasets.
+"""Add combat features for each player's active Pokémon.
 
 Run from repository root:
     python3 src/add_combat_features.py
@@ -11,15 +11,12 @@ Input:
 Output:
     data/processed/game_states_combat.csv
 
-This preserves Experiments A/B/C. The new features are:
-  - active HP fraction (current HP / max HP)
-  - number of Energy cards attached to the active Pokemon
-  - whether at least one printed attack Energy cost can be satisfied
-
-The last feature deliberately reports missing (rather than guessing) when
-special Energy or unfamiliar attack-cost notation prevents a confident answer.
-It measures printed-cost affordability, NOT whether a Pokemon is legally able
-to attack this turn, nor damage or knockout potential.
+Features (one per player):
+  - active_hp_fraction: current HP / max HP
+  - active_energy_count: Energy cards attached to the active Pokémon
+  - active_printed_attack_cost_met: whether the attached Energy pays at least
+    one attack's printed cost. Left blank when special Energy or an unparsed
+    cost makes it unclear. Ignores effects that would stop the attack.
 """
 
 import csv

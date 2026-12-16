@@ -1,10 +1,9 @@
-"""Freeze per-turn model choices using validation data, then evaluate test once.
+"""Choose one feature set and model per turn from validation, then run on test.
 
 Run from the repository root:
     python3 src/final_model_selection.py              # validation only
-    python3 src/final_model_selection.py --test       # final held-out test
+    python3 src/final_model_selection.py --test       # held-out test
 
-Never uses test data for model/feature selection, fitting, or imputation.
 Depends on src/models.py, src/models_combat.py, and existing processed data.
 """
 
@@ -36,8 +35,8 @@ OUTPUT_DIR = Path("results/expanded")
 VALIDATION_PATH = OUTPUT_DIR / "final_model_selection_validation.csv"
 TEST_PATH = OUTPUT_DIR / "final_heldout_test.csv"
 
-# Fixed before seeing any test outcomes, based on the existing validation runs.
-# Third entry is an approximate expected validation accuracy for auditing.
+# Picked from the earlier validation runs.
+# Third value is the validation accuracy we expect to reproduce.
 FINAL_CHOICES = {
     2: ("B_original_17", "decision_tree", 0.538),
     4: ("C_without_ability", "neural_network", 0.611),
@@ -113,7 +112,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--test", action="store_true",
-        help="Evaluate frozen selections on the untouched test split once",
+        help="Evaluate the chosen models on the test split",
     )
     args = parser.parse_args()
 
@@ -174,7 +173,7 @@ def main():
     if not args.test:
         val_df.to_csv(VALIDATION_PATH, index=False)
         print(f"\nFrozen validation selections saved to {VALIDATION_PATH}")
-        print("Test set has NOT been evaluated. Commit this selection before final testing.")
+        print("Validation only. Commit these choices before running with --test.")
         return
 
     # Check that selected configurations were recorded before final test evaluation.

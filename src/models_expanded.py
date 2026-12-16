@@ -4,8 +4,7 @@ models_expanded.py — Compare original and Pokémon-enriched features on 4,992 
 Experiment B: Original 17 features.
 Experiment C: Original 17 + 8 Pokémon-specific features, excluding card IDs.
 
-Both use the exact same game-level splits. Only validation results are
-computed; the test split is held out for final evaluation.
+Both use the same game-level split. Reports validation accuracy only.
 
 Run from repository root:
     python3 src/models_expanded.py
@@ -166,7 +165,6 @@ def main():
     )
     print(comparison.round(3).to_string())
     print(f"\nSaved to: {OUTPUT_PATH}")
-    print("The test set has NOT been evaluated.")
 
 
 if __name__ == "__main__":

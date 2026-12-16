@@ -133,6 +133,19 @@ The project originally used TensorFlow for the neural network but subsequently m
 
 ## Experiments
 
+### Experiment Labels
+
+Scripts and result files refer to these feature-set experiments:
+
+| Label | Dataset | Features |
+|---|---|---|
+| A | Original 999 games | 17 game-state features (`src/models.py`, `src/evaluate.py`) |
+| B | Expanded 4,992 games | Same 17 game-state features |
+| C | Expanded 4,992 games | B + 8 active-Pokémon card features (`src/models_expanded.py`) |
+| D | Expanded 4,992 games | C + 6 combat features (`src/models_combat.py`) |
+
+B, C, and D share one game-level split (`data/processed/game_splits_expanded.csv`: 3,494 train, 749 validation, 749 test).
+
 ### Accuracy Across Game Turns
 
 Models are trained and evaluated separately at each turn.

@@ -4,7 +4,7 @@ create_expanded_splits.py — Split expanded Pokémon TCG games.
 Creates one reproducible 70/15/15 train/validation/test
 split by game_id.
 
-Experiments B and C will use the same split.
+Experiments B, C, and D all use this split.
 
 Run from the repository root:
     python3 src/create_expanded_splits.py
